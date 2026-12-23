@@ -1,0 +1,4 @@
+# Reference books (PDF/EPUB, hundreds of MB) are not project docs - excluded from the graph.
+references/
+# Legacy archive of old decisions (AGENTS.md says source of truth is prd.md + modules.md).
+all_done/
