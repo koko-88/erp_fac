@@ -12,13 +12,13 @@ this folder PRD_lst_docu related to the summary that we do when we create prd.md
 
 ## Work with Kerolos
 
-- Treat the project as a real production ERP with an . Meet all applicable project non-functional requirements, including security, maintainability, scalability, and support for multiple isolated tenants. Do not invent enterprise-scale load requirements or numerical targets.
+- Treat the project as a real production ERP with all eight modules in the first release. Meet all applicable project non-functional requirements, including security, maintainability, scalability, and support for multiple isolated tenants. Do not invent enterprise-scale load requirements or numerical targets.
 
 -compare proven approaches against the latest decisions not the legacy archives in repo. Flag unnecessary or impractical features and technologies (e.g. GNN or neuro-symbolic AI when unjustified) for removal or replacement with evidence. Kerolos approves changes to product scope and the PRD/modules.
 
 - Apply separation of concerns throughout the ERP core, custom features, presentation, integration, AI, data, identity and deployment.
 
-- Research serverless, usage-based, managed and self-hosted alternatives that permit independent evolution and scaling of custom components.
+- Research managed cloud, serverless and usage-based services. Exclude self-hosting and distinguish included usage from billable overages.
 
 - verify the tech stack on project requirements, engineering trade-offs, and cost exposure. 
 

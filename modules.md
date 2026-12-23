@@ -2,13 +2,13 @@
 
 | Item | Value |
 |---|---|
-| Document | `modules_v2.md` — module entry points and initial native base, AI solutions, customization business features |
-| Companion | [prd_v2.md](prd_v2.md) — canonical requirements, main use cases, acceptance, decisions and traceability |
+| Document | `modules.md` — module entry points and initial native base, AI solutions, customization business features |
+| Companion | [prd.md](prd.md) — canonical requirements, main use cases, acceptance, decisions and traceability |
 | Revision | 2.0 — 23 December 2026; baseline snapshot 0d26eaa60d8ea2a204657995d44df7203983c542 |
 | Sources | Original `all_done/` P, MC, S, F, W; original `modules.md` and `prd.md` (V1 evidence); PRD V2 §10 official Odoo references O1–O9 and fit-gap G/X |
 | Rule | Preserve the three independent buckets. Native documentation indicates available/configurable capability; not a custom project commitment. Proposed V2 behavior and use case links do not settle selection. |
 
-> **Status:** proposal and draft-survey sources, not implemented, practically validated or supervisor-approved. Original Odoo 20.0 documentary baseline is not the team's selected environment. Original native HR/Warehouse/Logistics documentation gaps are supplemented by official sources below. Exact configuration and project workflow depth remain open. Historical references to `prd.md` point to the unchanged V1 extraction; PRD V2 is the working handoff.
+> **Release scope** — All eight modules must operate in production on managed cloud services at first release. The owner has confirmed module coverage and tenant isolation. The Odoo 20.0 references describe vendor capabilities. Version, managed plan, feature depth and practical validation remain open. [PRD §§1–2](prd.md) governs current scope.
 
 ## How to read this file
 
@@ -16,11 +16,13 @@ The user's entry point is **each ERP module as an application**. Each module is 
 
 1. **Native Odoo capabilities / features — the base.** Every module is expected to have its Native Odoo feature base. This is the primary bucket.
 2. **AI Solutions — additional.** The AI capabilities the corpus proposes or evaluates for the module (models, derived capabilities, alerts, agents, optimization, Copilot/RAG). Listed only where the corpus states them.
-3. **Customization Business Features — additional.** Business features the corpus says the project will add or customize inside the module. Listed only where the corpus states them.
+3. **Custom business features.** A module names the business responsibility. A feature may use a separate UI or service that calls authorized ERP operations. Its language and deployment can differ from Odoo’s.
 
 **Reading rules:**
 
 - Where the extracted corpus does not state an AI solution or a customization business feature for a module, this is **not a gap, not a missing requirement, and not a negative finding**. Those two buckets are additional layers; they may not be needed for a given module.
+- Keep native workflows available alongside independently deployable custom interfaces, backend services and AI jobs. Custom retrieval and an external AI gateway can coexist. The [stack comparison](techstacks.md) gives candidate services.
+- Isolate independent customers across all eight domains, including documents, jobs and AI outputs. Companies within one customer may share authorized records. An external login alone grants no Odoo permissions. Apply PRD V2-GOV-01 and V2-QUAL-01 across modules.
 - Native base documentation gaps for HR, Warehouse and Logistics are supplemented in §§6.1–8.1 with official Odoo documentation. This is initial evidence, not a commitment to every capability or a practical test.
 - Draft-survey coverage labels (PC / NEoC) and scope recommendations are not used in this file to define gaps. Survey material is kept in `prd.md` (§4, §9) with its own status labels.
 
@@ -69,7 +71,7 @@ These are documented for Odoo generally; the survey did **not** break them down 
 | Reporting | Graph/pivot views on reporting menus across apps; module reports | Descriptive only; no embedded predictive BI | S §5.1.4 AI-05 |
 | Data Cleaning | Deduplication, recycle rules, text formatting | No data-quality scoring, lineage or catalogue | S §5.1.4 DAT-06; EVD-ODOO-060 |
 | Localization | Egyptian localization `l10n_eg` and ETA e-invoicing `l10n_eg_edi_eta` | Arabic UI/AI support Insufficient Evidence (SF-22); EGP handling not separately evidenced | S §5.1.4 OPS-05 |
-| Editions / plans / hosting | Community vs Enterprise; One App Free / Standard / Custom; Odoo Online (DS-1), Odoo.sh (DS-2), on-premise (DS-3); DS-4 Insufficient Evidence | JSON-2/MCP/Studio/Agentic AI/multi-company → Custom plan; DS-1 no custom modules; Odoo.sh encryption IE; AI app Enterprise (inferred) | S §4.1; S §6A.1 |
+| Editions / plans / hosting | The survey compared Odoo Online, Odoo.sh and customer-operated deployments. The target requires managed hosting. | Verify API rights and extension support for the exact plan. Odoo Online restricts external API access to Custom and disallows custom modules. Historical DS-3 capabilities do not establish hosted access. | S §4.1, S §6A.1, [Odoo API](https://www.odoo.com/documentation/20.0/developer/reference/external_api.html), [hosting](https://www.odoo.com/documentation/20.0/administration/hosting.html) |
 | Data protection | DS-1 HTTPS/TLS + AES-256 at rest (vendor keys); DS-3 customer-provided; field groups; payment tokenization delegated | DS-2 encryption IE; no BYOK; no masking/redaction; restricted-field API behaviour partly undocumented (T-11 not executed) | S §5.1.4 SEC-09/10; S §6A.3 |
 | AI data handling | Ask AI/agents → Odoo IAP → OpenAI/Gemini; inference "global"; provider not storing/training; IAP temporary; conversations 30 days; OCR Google Vision EU (6 months retention); MCP to customer-chosen client | No customer-controlled endpoint/region for native AI in v20; v20 own-provider-key behaviour on Odoo.sh/on-prem unresolved (SF-25/A-05) | S §6A.7.1; S §6A.5 |
 
@@ -147,12 +149,12 @@ These are documented for Odoo generally; the survey did **not** break them down 
 ### 1.4 Open points (from the corpus open-question register)
 
 - Final model definitions/targets for demand forecasting and customer value (OQ-02, OQ-03); data/labels availability (OQ-08).
-- Which sales workflows are mandatory for the first end-to-end vertical slice (OQ-07); Copilot tools/permissions (OQ-10); agent scope (OQ-11); actions requiring approval (OQ-12).
+- Which sales workflows are mandatory for the first production release (OQ-07); Copilot tools/permissions (OQ-10); agent scope (OQ-11); actions requiring approval (OQ-12).
 - Native Odoo Sales feature detail in the extracted corpus is limited to generic platform evidence (Sales app edition + `sale.order` API/business method); Sales-specific native features are not documented.
 
 ### 1.5 V2 requirement map and principal use case
 
-**Main use case:** [MUC-SAL](prd_v2.md#muc-sal) — canonical flow and expected outcome in PRD §6.1. The following domain mappings point to canonical behaviors and AC in PRD §§3,7–8; they do not create a second requirements specification.
+**Main use case:** [MUC-SAL](prd.md#muc-sal) — canonical flow and expected outcome in PRD §6.1. The following domain mappings point to canonical behaviors and AC in PRD §§3,7–8; they do not create a second requirements specification.
 
 | V2 ID | Relationship | Classification | Status | Source |
 | --- | --- | --- | --- | --- |
@@ -229,7 +231,7 @@ These are documented for Odoo generally; the survey did **not** break them down 
 
 ### 2.5 V2 requirement map and principal use case
 
-**Main use case:** [MUC-CRM](prd_v2.md#muc-crm) — canonical flow and expected outcome in PRD §6.2. The following domain mappings point to canonical behaviors and AC in PRD §§3,7–8; they do not create a second requirements specification.
+**Main use case:** [MUC-CRM](prd.md#muc-crm) — canonical flow and expected outcome in PRD §6.2. The following domain mappings point to canonical behaviors and AC in PRD §§3,7–8; they do not create a second requirements specification.
 
 | V2 ID | Relationship | Classification | Status | Source |
 | --- | --- | --- | --- | --- |
@@ -290,11 +292,11 @@ These are documented for Odoo generally; the survey did **not** break them down 
 ### 3.4 Open points (from the corpus open-question register)
 
 - Model target/label definitions (OQ-02); data availability: stock levels, movements, sales demand, procurement, replenishment history (S §3.4 UC-04); OQ-08.
-- Which workflows are mandatory for the first vertical slice (OQ-07); agent scope (OQ-11); approval list (OQ-12).
+- Which workflows are mandatory for the first production release (OQ-07); agent scope (OQ-11); approval list (OQ-12).
 
 ### 3.5 V2 requirement map and principal use case
 
-**Main use case:** [MUC-INV](prd_v2.md#muc-inv) — canonical flow and expected outcome in PRD §6.3. The following domain mappings point to canonical behaviors and AC in PRD §§3,7–8; they do not create a second requirements specification.
+**Main use case:** [MUC-INV](prd.md#muc-inv) — canonical flow and expected outcome in PRD §6.3. The following domain mappings point to canonical behaviors and AC in PRD §§3,7–8; they do not create a second requirements specification.
 
 | V2 ID | Relationship | Classification | Status | Source |
 | --- | --- | --- | --- | --- |
@@ -371,7 +373,7 @@ These are documented for Odoo generally; the survey did **not** break them down 
 
 ### 4.5 V2 requirement map and principal use case
 
-**Main use case:** [MUC-PUR](prd_v2.md#muc-pur) — canonical flow and expected outcome in PRD §6.4. The following domain mappings point to canonical behaviors and AC in PRD §§3,7–8; they do not create a second requirements specification.
+**Main use case:** [MUC-PUR](prd.md#muc-pur) — canonical flow and expected outcome in PRD §6.4. The following domain mappings point to canonical behaviors and AC in PRD §§3,7–8; they do not create a second requirements specification.
 
 | V2 ID | Relationship | Classification | Status | Source |
 | --- | --- | --- | --- | --- |
@@ -452,7 +454,7 @@ These are documented for Odoo generally; the survey did **not** break them down 
 
 ### 5.5 V2 requirement map and principal use case
 
-**Main use case:** [MUC-FIN](prd_v2.md#muc-fin) — canonical flow and expected outcome in PRD §6.5. The following domain mappings point to canonical behaviors and AC in PRD §§3,7–8; they do not create a second requirements specification.
+**Main use case:** [MUC-FIN](prd.md#muc-fin) — canonical flow and expected outcome in PRD §6.5. The following domain mappings point to canonical behaviors and AC in PRD §§3,7–8; they do not create a second requirements specification.
 
 | V2 ID | Relationship | Classification | Status | Source |
 | --- | --- | --- | --- | --- |
@@ -506,11 +508,11 @@ The original corpus lacked HR-specific native feature detail. The following init
 
 - Initial HR native base documented externally above; target edition/configuration, practical validation and exact project workflow depth remain open (OQ-05/06/07).
 - RAG corpus: which HR policy documents, owners, access restrictions (OQ-13).
-- Whether HR is in the first end-to-end vertical slice (OQ-07).
+- Which HR workflows and permissions are required in the first production release (OQ-07).
 
 ### 6.5 V2 requirement map and principal use case
 
-**Main use case:** [MUC-HR](prd_v2.md#muc-hr) — canonical flow and expected outcome in PRD §6.6. The following domain mappings point to canonical behaviors and AC in PRD §§3,7–8; they do not create a second requirements specification.
+**Main use case:** [MUC-HR](prd.md#muc-hr) — canonical flow and expected outcome in PRD §6.6. The following domain mappings point to canonical behaviors and AC in PRD §§3,7–8; they do not create a second requirements specification.
 
 | V2 ID | Relationship | Classification | Status | Source |
 | --- | --- | --- | --- | --- |
@@ -556,7 +558,7 @@ The original corpus lacked warehouse-specific native feature detail. Odoo Invent
 
 ### 7.5 V2 requirement map and principal use case
 
-**Main use case:** [MUC-WHS](prd_v2.md#muc-whs) — canonical flow and expected outcome in PRD §6.7. The following domain mappings point to canonical behaviors and AC in PRD §§3,7–8; they do not create a second requirements specification.
+**Main use case:** [MUC-WHS](prd.md#muc-whs) — canonical flow and expected outcome in PRD §6.7. The following domain mappings point to canonical behaviors and AC in PRD §§3,7–8; they do not create a second requirements specification.
 
 | V2 ID | Relationship | Classification | Status | Source |
 | --- | --- | --- | --- | --- |
@@ -614,11 +616,11 @@ The original corpus lacked Logistics-specific native detail. Odoo documents ship
 
 - Initial Logistics native base documented externally above; target edition/configuration, practical validation and exact project workflow depth remain open (OQ-05/06/07).
 - Data requirements stated for UC-14: shipment, delivery, route, and warehouse data; approved logistics actions (S §3.4).
-- Agent tools/permissions (OQ-10, OQ-11); approval list (OQ-12); whether Logistics is in the first vertical slice (OQ-07).
+- Agent tools/permissions (OQ-10, OQ-11); approval list (OQ-12); required Logistics workflows at first release (OQ-07).
 
 ### 8.5 V2 requirement map and principal use case
 
-**Main use case:** [MUC-LOG](prd_v2.md#muc-log) — canonical flow and expected outcome in PRD §6.8. The following domain mappings point to canonical behaviors and AC in PRD §§3,7–8; they do not create a second requirements specification.
+**Main use case:** [MUC-LOG](prd.md#muc-log) — canonical flow and expected outcome in PRD §6.8. The following domain mappings point to canonical behaviors and AC in PRD §§3,7–8; they do not create a second requirements specification.
 
 | V2 ID | Relationship | Classification | Status | Source |
 | --- | --- | --- | --- | --- |
@@ -662,21 +664,21 @@ These are mentioned in the corpus (mainly survey evidence) but are **not** among
 
 | # | Question | Applies to | Source |
 |---|---|---|---|
-| 1 | Which workflows are mandatory for the first end-to-end vertical slice? | All modules | OQ-07 |
+| 1 | Which operational workflows and acceptance evidence are required in each of the eight modules at first release? | All modules | OQ-07 |
 | 2 | What are the final model names and exact prediction targets? | Sales, CRM, Inventory, Procurement, Finance | OQ-02 |
 | 3 | Is Customer Value / Sales Prediction distinct from Revenue Forecasting? | Sales, CRM | OQ-03 |
 | 4 | Define Payment / Financial Risk vs Payment Delay. | Finance | OQ-04 |
 | 5 | What historical data and labels are available for each ML use case? | Sales, CRM, Inventory, Procurement, Finance | OQ-08 |
-| 6 | Which Odoo version, edition, hosting mode, and API will be used? | All modules | OQ-05 |
+| 6 | Which Odoo version, edition, managed hosting plan, and API will be used? | All modules | OQ-05 |
 | 7 | What are the exact Copilot tools and permissions? | All modules | OQ-10 |
-| 8 | Which 4–5 agents are actually needed for the demonstrable scope? | Procurement, Inventory, Sales/CRM, Finance, Logistics | OQ-11 |
+| 8 | Which workflows benefit from an agent, and what permissions would each require? | Procurement, Inventory, Sales/CRM, Finance, Logistics | OQ-11 |
 | 9 | Which business actions require mandatory human approval? | All modules | OQ-12 |
 | 10 | What documents form the RAG corpus and who owns them? | HR (HR policies), Procurement (supplier guidelines), cross-module | OQ-13 |
 | 11 | What are the evaluation datasets, baselines, and acceptance thresholds? | All AI modules | OQ-14 |
-| 12 | What is the supervisor-approved priority if full scope exceeds capacity? | All modules | OQ-15 |
+| 12 | How should work be prioritized within the eight required modules, including optional AI features? | All modules | OQ-15 |
 | 13 | What exact native configuration and workflow depth will be selected for HR, Warehouse and Logistics? (initial base now documented externally) | HR, Warehouse, Logistics | OQ-05/06/07; O6–O8 |
 
 ---
 
-*End of `modules_v2.md`. Companion: [prd_v2.md](prd_v2.md). Original `modules.md` retained as evidence.*
+*Companion document — [Product requirements and acceptance criteria](prd.md).*
 

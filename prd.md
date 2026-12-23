@@ -8,7 +8,7 @@
 **Companion** — [modules.md](modules.md) describes native capabilities and candidate extensions.
 **Working authority** — The current owner decisions in §§1–2 and [AGENTS.md](AGENTS.md) govern production scope. The university context governs academic deliverables. Earlier proposals and survey findings inform feature selection.
 
-> **Release boundary.** Production readiness requires evidence from the chosen deployment. The proposed use cases and acceptance criteria describe intended checks. This document records no completed Odoo integration tests. Odoo 20.0 is a documentation baseline. Edition, version and hosting remain open.
+> **Release boundary.** Production readiness requires evidence from the chosen deployment. The proposed use cases and acceptance criteria describe intended checks. This document records no completed Odoo integration tests. Odoo 20.0 is a documentation baseline. The owner requires managed cloud hosting. Edition, version, provider and plan remain open.
 
 ## Reading/navigation
 
@@ -46,6 +46,8 @@ Odoo transactions → controlled integration → governed data/knowledge
 
 The first production release must support Sales, CRM, Inventory, Procurement, Finance, HR, Warehouse and Logistics. Each module needs working operational workflows. A shared Odoo application may support multiple domains. Later releases can expand functionality and capacity. Model counts, agents and experimental techniques remain candidates.
 
+**Operating constraints** — Use provider-managed cloud services for Odoo and the extensions. The team will not operate servers. Initial use is expected to be up to ten people. This is a planning estimate, not a capacity ceiling. The owner has authorized no personal spending. A service that may bill overages needs a verified spending stop or confirmed external funding before activation. See the [stack comparison](techstacks.md) for candidates and evidence.
+
 ### 2.1 Proposal baseline and fit-gap disposition
 
 | Domain | Native operational scope (P §17) | Candidate AI/decision scope (P §§5–13; M §1–8) | Boundary / unresolved |
@@ -60,7 +62,7 @@ The first production release must support Sales, CRM, Inventory, Procurement, Fi
 | Logistics | Shipping, delivery, routes and operations | Logistics Agent; route/schedule recommendations | Native dispatch baseline; no dedicated prediction model stated. |
 | Shared | Controlled integration, data and knowledge/decision interfaces, governance | Explanation, alerts, optimizers, Copilot/RAG, agents, data foundation, evaluation | One canonical shared behavior, not duplicated per module. |
 
-These are candidate areas, not a requirement to implement every listed model, optimization and agent. Native app features constitute reuse/configuration candidates, not new custom implementation commitments. External documentation (O) fills previously missing native base information; commercial/open-source alternatives (G/X) are evidence of precedent and potential reuse only. Do not infer verified absence of a feature from a search or survey coverage label.
+All eight domains are required. Models, optimizations and agents in the table are candidates. Native app features constitute reuse/configuration candidates, not new custom implementation commitments. External documentation (O) fills previously missing native base information; commercial/open-source alternatives (G/X) are evidence of precedent and potential reuse only. Do not infer verified absence of a feature from a search or survey coverage label.
 
 ### 2.2 Included supporting capabilities / non-goals
 
@@ -70,9 +72,9 @@ Proposal P §§5–15,20–27,33 includes eight predictive/ranking models, SHAP 
 
 - Training a foundation LLM from scratch; fully autonomous ERP operation; unrestricted AI database access.
 - Replacing commercial ERP; enterprise-scale cloud infrastructure, feature store or MLOps; multiple independent RAG systems; generalizing GNN/neuro-symbolic experiments across all domains.
-- Implementing integrations with all six surveyed ERPs is not committed. Odoo edition/version, hosting, service boundaries, technologies, APIs and database/framework selections remain open; source suggestions (e.g., pgvector, SHAP, candidate models, MCP) are retained as evidence, not technology selections here.
+- Implementing integrations with all six surveyed ERPs is not committed. Odoo edition/version, managed provider, service boundaries, technologies, APIs and database/framework selections remain open; source suggestions (e.g., pgvector, SHAP, candidate models, MCP) are retained as evidence, not technology selections here.
 - No detailed permissions matrix, detailed approval matrix, every failure/exception path, endpoint or method per step, final architecture canvas, numerical performance/KPI targets or full native catalog in this handoff.
-- Practical integration validation, scientific survey, selection/licensing/testing of external repos, data inventory and approval of final scope are subsequent gates.
+- Practical integration checks, data inventory, licensing and detailed workflow selection remain open. Scientific review applies to optional research claims.
 
 ### 2.3 Fit-gap decision principles and constraints
 
@@ -83,7 +85,7 @@ Team of 9 is confirmed in MC §9.1; OQ-01 stale issue is preserved. P's approxim
 
 ## 3. Revised requirements catalog
 
-Each row is a uniquely identified **candidate specification**. Native rows specify initial behavior to reuse/configure, not features to rebuild; source proposal and survey status are preserved through §8. The module is the primary domain, not an assigned individual owner. Consumers indicate relationship, not duplicate requirements. Supporting controls/data and research/validation activities are explicitly non-business-functional categories. OQ numbers refer to §9; fit recommendations are provisional. Acceptance links refer to §7; quality thresholds remain open. A source-derived behavioral refinement and AC are analyst proposals, not a new approved requirement.
+Each row has a stable ID. The owner decisions in §§1–2 and §5 apply across all modules. The status column distinguishes confirmed constraints from candidate features. Native rows describe behavior to reuse or configure. Consumers identify the domains that use that behavior. See §7 for proposed acceptance criteria, §8 for original source dispositions and §9 for unresolved choices.
 
 ### 3.1 Sales
 
@@ -165,8 +167,8 @@ Each row is a uniquely identified **candidate specification**. Native rows speci
 
 | Revised ID | Original parents | Classification | Primary domain → consumers | Candidate behavior | Status | Source / fit | Open OQ | Acceptance |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| V2-SH-01 | FR-01 | Integration constraint | Shared → Sales, CRM, Inventory, Procurement, Finance, HR, Warehouse, Logistics | Treat Odoo as the authoritative transaction system in the proposed target; AI/data outputs do not independently change authoritative transaction state. | Proposal baseline; selection open | P §16; MC §2.2; S §11.2; G C01 / Reuse | OQ-05, OQ-06, OQ-09 | AC-SH-01 |
-| V2-SH-02 | FR-03, NFR-01, NFR-05, NFR-16, NFR-20 | Integration/security | Shared → Sales, CRM, Inventory, Procurement, Finance, HR, Warehouse, Logistics | Access ERP data and operations only through authorized controlled interfaces/tools; the LLM has no direct DB access. | Proposal baseline; selection open | P §18; MC §6.2; G C01 / Reuse/Extend | OQ-05, OQ-06, OQ-09, OQ-10 | AC-SH-02 |
+| V2-SH-01 | FR-01 | Integration constraint | Shared → Sales, CRM, Inventory, Procurement, Finance, HR, Warehouse, Logistics | Treat Odoo as the authoritative transaction system for all eight domains. AI and analytics outputs cannot change transactional state on their own. | Owner confirmed the ERP core | P §16; MC §2.2; S §11.2; G C01 / Reuse | OQ-05, OQ-06, OQ-09 | AC-SH-01 |
+| V2-SH-02 | FR-03, NFR-01, NFR-05, NFR-16, NFR-20 | Integration/security | Shared → Sales, CRM, Inventory, Procurement, Finance, HR, Warehouse, Logistics | Access ERP data and operations only through authorized controlled interfaces/tools; the LLM has no direct DB access. | Required control. Interface selection open | P §18; MC §6.2; G C01 / Reuse/Extend | OQ-05, OQ-06, OQ-09, OQ-10 | AC-SH-02 |
 | V2-SH-03 | FR-12, NFR-04 | AI explanation | Shared → Sales, CRM, Inventory, Procurement, Finance | Expose global feature importance, applicable local contribution evidence/charts and business-facing explanation of selected model outputs; distinguish ML attribution from LLM reasoning. SHAP-based local/global explanations and feature contributions are proposal candidates where technically appropriate, not LLM reasoning. | Proposal baseline; selection open | P §7; MC §4.3; S UC-08/09; G A09 / Extend | OQ-02, OQ-08, OQ-14 | AC-SH-03 |
 | V2-SH-04 | FR-13 | AI alert | Shared → Sales, CRM, Inventory, Procurement, Finance | Generate actionable alerts from selected ML predictions and agreed business rules, with severity, evidence, explanation, recommended action, notification to responsible workflow and traceable audit. | Proposal baseline; selection open | P §8; MC §4.4; S UC-22; G A10–A17 / Extend | OQ-07, OQ-08, OQ-12, OQ-14 | AC-SH-04 |
 | V2-SH-05 | FR-16 | AI optimization | Shared → Sales, CRM, Inventory, Procurement, Finance, HR, Warehouse, Logistics | Recommend resource allocation across competing needs only once the resource, objective, constraints and business owner are defined. | Proposal baseline; selection open | P §10; MC §4.7; G A23 / TBD | OQ-07, OQ-08, OQ-12, OQ-14 | AC-SH-05 |
@@ -181,7 +183,7 @@ Each row is a uniquely identified **candidate specification**. Native rows speci
 | V2-DATA-05 | FR-25, NFR-10 | Data | Shared → Sales, CRM, Inventory, Procurement, Finance, HR, Warehouse, Logistics | Provide clean versioned curated datasets and historical snapshots for selected analytics/AI consumers. | Proposal baseline; selection open | P §22; MC §5.2; G C05 / Customize | OQ-08, OQ-09, OQ-14 | AC-DATA-05 |
 | V2-DATA-06 | FR-26 | Data | Shared → Sales, CRM, Inventory, Procurement, Finance, HR, Warehouse, Logistics | Provide historical analytics and approved KPI reporting through an analytical representation conceptually separated from current operational state. | Proposal baseline; selection open | P §24; MC §5.4; G C06 / Customize | OQ-05, OQ-08, OQ-09, OQ-14 | AC-DATA-06 |
 | V2-DATA-07 | FR-27, NFR-10 | Data | Shared → Sales, CRM, Inventory, Procurement, Finance, HR, Warehouse, Logistics | Provide documented versioned model features, point-in-time snapshots, training/serving parity, lineage and reproducibility for each selected model. | Proposal baseline; selection open | P §23; MC §5.3; S UC-20; G C05 / Customize | OQ-08, OQ-09, OQ-14 | AC-DATA-07 |
-| V2-GOV-01 | FR-29, NFR-01, NFR-17 | Security/governance | Shared → Sales, CRM, Inventory, Procurement, Finance, HR, Warehouse, Logistics | Apply role-based user data restrictions, API authorization and scoped agent tool permissions throughout ERP and AI interactions. | Proposal baseline; selection open | P §19; MC §6.4; S SEC-01–11; G C08 / Extend | OQ-05, OQ-06, OQ-10, OQ-11, OQ-12 | AC-GOV-01 |
+| V2-GOV-01 | FR-29, NFR-01, NFR-17 | Security/governance | Shared → Sales, CRM, Inventory, Procurement, Finance, HR, Warehouse, Logistics | Enforce tenant, company, user and field permissions for ERP access, custom APIs and AI tools. Keep independent customers isolated. Allow companies within a customer to share only authorized data. | Isolation required. Role details open | P §19; MC §6.4; S SEC-01–11; G C08 / Extend | OQ-05, OQ-06, OQ-10, OQ-11, OQ-12 | AC-GOV-01 |
 | V2-GOV-02 | FR-30, NFR-03 | Security/governance | Shared → Sales, CRM, Inventory, Procurement, Finance, HR, Warehouse, Logistics | Produce an immutable attributable audit trail of significant AI/agent actions and their outcomes. | Proposal baseline; selection open | P §19; S SEC-07; G C09 / Extend | OQ-09, OQ-10, OQ-12 | AC-GOV-02 |
 | V2-GOV-03 | FR-31, NFR-02 | Security/governance | Shared → Sales, CRM, Inventory, Procurement, Finance, HR, Warehouse, Logistics | Require explicit human approval before sensitive or high-impact ERP actions; execution must use controlled tools and agreed business rules. | Proposal baseline; selection open | P §§11,13,19; MC §6.4; G C10 / Extend | OQ-05, OQ-06, OQ-10, OQ-12 | AC-GOV-03 |
 | V2-GOV-04 | FR-32, NFR-01, NFR-06, NFR-17, NFR-18 | Security/governance | Shared → Sales, CRM, Inventory, Procurement, Finance, HR, Warehouse, Logistics | Protect sensitive enterprise/personnel data under agreed authorization and data handling policies. | Proposal baseline; selection open | P §19; MC §6.4; G C11 / Extend | OQ-05, OQ-09, OQ-10, OQ-13 | AC-GOV-04 |
@@ -189,7 +191,7 @@ Each row is a uniquely identified **candidate specification**. Native rows speci
 | V2-GOV-06 | FR-38, NFR-06, NFR-17, NFR-18 | Security/governance | Shared → Sales, CRM, Inventory, Procurement, Finance, HR, Warehouse, Logistics | Deliver authorized data to selected AI services via supported protected channels enforcing field restrictions and deployment-specific connectivity/security policies. | Survey candidate; selection open | S §3.4 UC-24/25; S §7.2; G C11 / Extend | OQ-05, OQ-06, OQ-09, OQ-10, OQ-13 | AC-GOV-06 |
 | V2-OPS-01 | FR-33, NFR-08 | Operational quality | Shared → Sales, CRM, Inventory, Procurement, Finance, HR, Warehouse, Logistics | Track model/dataset/experiment versions and rollback metadata, gate model deployment, log predictions and monitor data/model drift for selected models. | Proposal baseline; selection open | P §25; MC §7.1; G C12 / Customize | OQ-08, OQ-09, OQ-14 | AC-OPS-01 |
 | V2-OPS-02 | FR-34, NFR-09, NFR-11, NFR-12 | Operational quality | Shared → Sales, CRM, Inventory, Procurement, Finance, HR, Warehouse, Logistics | Track prompt versions, latency, token usage/cost, retrieval/response quality, hallucination patterns and agent/tool execution logs for selected GenAI workflows. | Proposal baseline; selection open | P §26; MC §7.2; G C13 / Customize | OQ-09, OQ-10, OQ-13, OQ-14 | AC-OPS-02 |
-| V2-QUAL-01 | NFR-14 | Non-functional quality | Shared → Sales, CRM, Inventory, Procurement, Finance, HR, Warehouse, Logistics | Keep the selected AI capabilities and data foundation modular enough to permit independent development and testing; no deployment or service topology is prescribed. | Proposal baseline; selection open | P §31; V1 NFR-14; MC §6.1 / Design later | OQ-09, OQ-14 | AC-QUAL-01 |
+| V2-QUAL-01 | NFR-14 | Non-functional quality | Shared → Sales, CRM, Inventory, Procurement, Finance, HR, Warehouse, Logistics | Allow independent development, testing, deployment and scaling of custom interfaces, services and AI workloads through compatible APIs. Preserve native Odoo workflows. Support custom retrieval and an external model gateway independently. | Owner confirmed. Technology choices open | P §31; V1 NFR-14; MC §6.1 / Design later | OQ-09, OQ-14 | AC-QUAL-01 |
 
 ### 3.10 Research, dataset strategy and validation activities (not product FRs)
 
@@ -274,7 +276,7 @@ The existing V1 extracted 23 NFR-like statements, but not all are quality goals.
 | Data quality and reproducibility | Validation/normalization and versioned feature lineage; demonstrate reproducible point-in-time data. | V2-DATA-01, V2-DATA-02, V2-DATA-03, V2-DATA-04, V2-DATA-05, V2-DATA-06, V2-DATA-07, V2-OPS-01; NFR-10; P §§22–23 |
 | AI evaluation and model quality | Baseline comparisons, suitable metrics, data/label verification and continuous evaluation. Thresholds and owners TBD. | V2-VAL-01, V2-VAL-02, V2-RD-01, V2-RD-02, V2-RD-03; NFR-07; P §15; MC §7 |
 | Observability and performance/cost | Track model operations, prompt versions, latency and token/cost and quality. No numeric per-call/response or drift target defined. | V2-OPS-01, V2-OPS-02; NFR-08/09/11/12; P §§25–26 |
-| Maintainability/modularity | Independent development/testing concept, no premature service topology. | V2-QUAL-01; NFR-14; P §31 |
+| Maintainability/modularity | A custom UI may use existing ERP operations. A separate service may use another language. Changing an AI provider or worker should leave unrelated clients and the ERP core deployable as they are. | V2-QUAL-01, owner direction, NFR-14 |
 | Scalability and tenant isolation | Support multiple isolated tenants across ERP records, documents, AI context, background work and audit data. Allow custom components to evolve and scale independently as usage grows. Capacity targets and deployment topology remain open. | Owner decision, [AGENTS.md](AGENTS.md), §§1–2, NFR-13/15 |
 | Integration reliability and platform limits | No documented guarantee for survey webhook delivery/order/retries; validate rate/transport/access in chosen deployment rather than promise SLA. | V2-SH-02, V2-GOV-06, V2-VAL-03; NFR-16/17/20; S INT-03/05, SEC-09–11 |
 | Localization | Egypt localization exists in survey; Arabic UI/AI support insufficient evidence and no project-specific Arabic requirement. | §9; NFR-19; S OPS-05 |
@@ -534,7 +536,7 @@ These are **proposed handoff scenarios**, derived from proposal scope, module ma
 | AC-DATA-05 | V2-DATA-05 | planned | Given curated input and selected version, reproduce snapshot, verify quality stage and source trace; different versions distinguishable. | Not executed; scope, data and configuration contingent |
 | AC-DATA-06 | V2-DATA-06 | planned | Compare period aggregate to fixture transactions/snapshot; report history without modifying Odoo; actual KPI definitions pending. | Not executed; scope, data and configuration contingent |
 | AC-DATA-07 | V2-DATA-07 | planned | Given a model/version/time and fixture, reconstruct feature values without future data; verify same feature definition and trace from prediction to source. | Not executed; scope, data and configuration contingent |
-| AC-GOV-01 | V2-GOV-01 | planned | Compare authorized vs restricted user with same query/tool request; restricted record/field/action denied and protected state unchanged, including indirect AI path. | Not executed; scope, data and configuration contingent |
+| AC-GOV-01 | V2-GOV-01 | planned | Compare authorized vs restricted user with same query/tool request; restricted record/field/action denied and protected state unchanged, including the indirect AI path. Cover independent tenants and permitted versus restricted sharing across companies within one tenant, including documents and background jobs. | Not executed; scope, data and configuration contingent |
 | AC-GOV-02 | V2-GOV-02 | planned | Exercise permitted and denied/aborted significant actions; inspect actor, operation, approval reference and outcome trace; attempt ordinary-user alteration/deletion is prevented; stronger immutability verification design pending. | Not executed; scope, data and configuration contingent |
 | AC-GOV-03 | V2-GOV-03 | planned | Try same sensitive fixture with no approval, rejection and valid approval; verify first two leave target/protected state unchanged; valid approval allows only permitted action after rechecking business rules. Scope/policy TBD. | Not executed; scope, data and configuration contingent |
 | AC-GOV-04 | V2-GOV-04 | planned | Using restricted-field/document fixtures, verify inaccessible content is not returned or sent to unauthorized recipients; physical/transport/storage controls verified after deployment/policy selection. | Not executed; scope, data and configuration contingent |
@@ -548,7 +550,7 @@ These are **proposed handoff scenarios**, derived from proposal scope, module ma
 | AC-VAL-01 | V2-VAL-01 | planned | Produce inventory with provenance/rights, target, available history, label quality and split suitability; distinguish synthetic vs actual data and unresolved gaps. | Not executed; scope, data and configuration contingent |
 | AC-VAL-02 | V2-VAL-02 | blocked | Blocked on approved dataset/targets/thresholds: review per-feature evaluation contract and later compare recorded results with baseline; no quality pass until gates decided. | OQ-14: quality thresholds, data splits and baselines not agreed |
 | AC-VAL-03 | V2-VAL-03 | blocked | Blocked on chosen test environment: log test fixtures, observed pass/fail/blocked evidence for each selected test and reassessed gates; none executed by this document. | OQ-05/06: actual Odoo target and test execution outstanding |
-| AC-QUAL-01 | V2-QUAL-01 | planned | Review conceptual component responsibilities and independent test evidence for selected capabilities; measurable maintainability targets and interfaces remain TBD. | Not executed; scope, data and configuration contingent |
+| AC-QUAL-01 | V2-QUAL-01 | planned | Review evidence that a compatible client update, a custom service release and a change in AI worker capacity can each proceed without redeploying unrelated components. Verify native workflows remain available when optional AI is unavailable. | Not executed; scope, data and configuration contingent |
 
 
 ## 8. Bidirectional traceability and original dispositions
@@ -557,7 +559,7 @@ These are **proposed handoff scenarios**, derived from proposal scope, module ma
 
 | Original ID | Original description | Original source | Original status (verbatim) | V2 classification | Disposition | Revised ID(s) | Rationale |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| FR-01 | Odoo shall serve as the transactional ERP core and system of record; the team customizes and integrates Odoo with the AI and data layers. | P §16; MC §2.2 | Proposal baseline; Odoo as initial target is "Proposed" in S §11.2 | Integration constraint | mapped | V2-SH-01 | Source intent retained; normalized into canonical record. |
+| FR-01 | Odoo shall serve as the transactional ERP core and system of record; the team customizes and integrates Odoo with the AI and data layers. | P §16; MC §2.2 | Proposal baseline; Odoo as initial target is "Proposed" in S §11.2 | Integration constraint | mapped | V2-SH-01 | The owner subsequently confirmed Odoo as the ERP core. See §§1–2. |
 | FR-02 | Provide ERP functional scope across Sales, CRM, Inventory, Procurement, Finance, HR, Warehouse, Logistics as defined in §3.1. | P §17 | Proposal baseline; depth to be prioritized | Native function | split | V2-SAL-01, V2-SAL-02, V2-SAL-03, V2-CRM-01, V2-CRM-02, V2-INV-01, V2-INV-02, V2-PUR-01, V2-PUR-02, V2-FIN-01, V2-FIN-02, V2-FIN-03, V2-HR-01, V2-WHS-01, V2-WHS-02, V2-LOG-01 | Source intent retained; separated into behavior records. |
 | FR-03 | AI system communicates with Odoo through a controlled API and tool layer; the LLM has no direct database access and cannot invent answers about ERP state. | P §18; MC §6.2 | Proposal baseline | Integration/security | mapped | V2-SH-02 | Source intent retained; normalized into canonical record. |
 | FR-04 | Sales Demand Forecasting: predict future product demand (time series / regression). | P §5 | Proposal baseline; model definition open (OQ-02) | AI prediction, AI decision support | split | V2-SAL-04, V2-INV-04 | Source intent retained; separated into behavior records. |
@@ -612,11 +614,11 @@ These are **proposed handoff scenarios**, derived from proposal scope, module ma
 | NFR-09 | Observability / LLMOps | P §26; MC §7.2 | Proposal baseline; lightweight | Operational quality | mapped | V2-OPS-02 | Lightweight GenAI operations. |
 | NFR-10 | Data quality & reproducibility | P §22–§23; MC §5 | Proposal baseline; Odoo has no native dataset versioning (SF-17); no data-quality scoring/lineage/catalogue documented (S DAT-06) | Data quality | mapped | V2-DATA-02, V2-DATA-03, V2-DATA-04, V2-DATA-05, V2-DATA-07 | Data behaviors canonical, no duplicate. |
 | NFR-11 | Performance | P §15; MC §7 | **No measurable target in corpus** | Performance quality | mapped | V2-OPS-02 | Track latency; target TBD. |
-| NFR-12 | Cost | P §26, §37 | No per-user/per-call cost target stated | Cost quality/constraint | mapped | V2-OPS-02 | Track usage/cost; budget is historic scope constraint (§2.3), not target. |
+| NFR-12 | Cost | P §26, §37 and owner direction | No personal spending authorized | Cost constraint | mapped | V2-OPS-02 | Track usage, fixed charges and overage exposure. The historical estimate in §2.3 grants no budget. |
 | NFR-13 | Scalability | P §39, current owner direction | Updated for production | Scope constraint | revised | §5 | Support growth across isolated tenants without assuming enterprise-scale load. |
-| NFR-14 | Modularity / maintainability | P §31 | Proposal baseline | Maintainability quality | mapped | V2-QUAL-01 | Conceptual modularity, no topology selection. |
+| NFR-14 | Modularity / maintainability | P §31 | Owner direction | Maintainability quality | mapped | V2-QUAL-01 | Independent change and scaling of custom components. Exact topology remains open. |
 | NFR-15 | Extensibility / portability | S §10; F §13 | **Survey: Proposed**; open | Exploratory direction | non-product | See retained reference | §2.2/§9; portability uncommitted, no new cross-ERP FR. |
-| NFR-16 | Deployment constraints | S §4.1; S §5.1.4; S §6A.7.1 | Survey documented; deployment decision open (OI-05) | Platform/deployment constraint | mapped | V2-SH-02, V2-VAL-03 | §2/§9; target selection and tests required; preserve full V1 NFR-16 evidence. |
+| NFR-16 | Deployment constraints | S §4.1; S §5.1.4; S §6A.7.1 | Managed cloud required. Provider open (OI-05) | Platform/deployment constraint | mapped | V2-SH-02, V2-VAL-03 | §2/§9; target selection and tests required; preserve full V1 NFR-16 evidence. |
 | NFR-17 | Platform security constraints | S §5.1.4 SEC-09/10/11; S §6A.7.1 | Survey documented; validate T-05/T-11 | Platform/security constraint | mapped | V2-GOV-01, V2-GOV-04, V2-GOV-06, V2-VAL-03 | Platform details remain source constraints, not chosen deployment. |
 | NFR-18 | AI data handling & residency | S §5.1.4 SEC-11; S §6A.7.1 | Survey documented; governance decision open (S §12.5.1 Q2) | AI data handling constraint | mapped | V2-GOV-04, V2-GOV-05, V2-GOV-06 | Data policy/residency remains open. |
 | NFR-19 | Localization / language | S §5.1.4 OPS-05; SF-22 | Survey documented; **no Arabic requirement stated by project, but unresolved** | Localization evidence | unchanged-reference | See retained reference | §5 and §9; no project-specific Arabic requirement. |
@@ -742,13 +744,13 @@ No question is silently answered. The current master/industrial source register 
 | OQ-02 Model definitions | Exact selected targets, scope, unit, window, decision/business owner, avoid overlap. | Team + business/model reviewers; open |
 | OQ-03 Customer value/sales vs revenue | Choose target, not merged silently. | Sales/CRM and ML reviewers; open |
 | OQ-04 Payment/financial risk vs delay | Define target, label, eligible use and collection policy. | Finance and ML reviewers; open |
-| OQ-05 Odoo environment | Version, edition, plan, hosting and supported API access. S documentary baseline 20.0 vs earlier 19 discussion. | ERP/integration reviewers; open |
+| OQ-05 Odoo environment | Confirm the managed Odoo offering, version, edition, all eight domains, API rights, extension support, tenant isolation, restore options and funding. | Managed hosting confirmed. Plan and practical proof open. |
 | OQ-06 Practical proof | Odoo integration and gate testing T-01–06; optional T-10–12, with T-11 scheduled alongside T-05; actual environment evidence. | ERP/integration reviewers; not demonstrated |
 | OQ-07 Mandatory workflows | All eight modules must operate in production at first release. Define the required workflows, depth and acceptance evidence for each module. | Owner confirmed coverage. Workflow details open. |
 | OQ-08 Data feasibility | Real authorized history/labels, units, volume/granularity, split, quality/leakage, source rights. | Data/ML reviewers; open |
-| OQ-09 Backend/service boundaries | System design after scope; no technology or topology selected here. | Design owner; open |
+| OQ-09 Backend/service boundaries | Preserve independent deployment of custom components. Choose service boundaries, API contracts and providers during system design. | Required capability confirmed. Topology open. |
 | OQ-10 Tool and permission scope | User/agent access, fields, records, tool list, approved provider, data handling. | ERP/security reviewers; open |
-| OQ-11 Agent selection | Determine which 4–5 proposed areas actually need an agent and responsibilities. | Team/AI reviewer; open |
+| OQ-11 Agent selection | Decide which workflows need agents, if any, and define their responsibilities. | Team/AI reviewer; open |
 | OQ-12 Sensitive operation approvals | Effective approval policy, decision owners; exact operation list after workflow selection. | Business/security reviewers; open |
 | OQ-13 Document corpus | Owners, versions, permissions and relevant approved HR/SOP/guideline content. | Business/data reviewers; open |
 | OQ-14 Baselines and acceptance | Evaluation data/split, justified metric/threshold, decision unit, evidence; no numeric targets assumed. | ML/evaluation reviewers; open |
@@ -758,11 +760,11 @@ No question is silently answered. The current master/industrial source register 
 | D-V2-03 Reuse selection | Validate native and external candidate release, edition/config, access, license, dependencies, reliability and total operational feasibility in a disposable environment. | ERP/engineering reviewers; open |
 | D-V2-04 Scientific evidence | Scientific Research Survey not done; review novelty/experimental feasibility before committing R&D. | Research/supervisor; open |
 
-Retain V1 §16.2 full ambiguity register (including AMB-10 record-access documentation discrepancy; AMB-11 source permissions; AMB-12 API/Studio approval path) and §16.3 conflicts; no change made to prior survey. Deployment, data residency and AI handling are unresolved; verify current official documentation and actual environment. Refer to S §9 for test plan: six mandatory, three optional, three future, none executed. G §4.3 gates G1–G7 are recommendations and are distinct from original survey architectural gates G-01–06. This handoff does not choose or conduct those tests.
+Retain V1 §16.2 full ambiguity register (including AMB-10 record-access documentation discrepancy; AMB-11 source permissions; AMB-12 API/Studio approval path) and §16.3 conflicts; no change made to prior survey. Managed provider, data residency and AI handling are unresolved; verify current official documentation and actual environment. Refer to S §9 for test plan: six mandatory, three optional, three future, none executed. G §4.3 gates G1–G7 are recommendations and are distinct from original survey architectural gates G-01–06. This handoff does not choose or conduct those tests.
 
 ## 10. Source register and retained V1 content
 
-**Precedence:** Current owner decisions govern product scope. The user's approved task (T) governs document deliverables; college source requirements govern academic constraints; project proposal/master define candidate intention, not final product truth; W clarifies the master predates industrial findings; S/F and X/G inform candidate scope decisions, not approval. Recent external official docs describe vendor features, not tested or selected environment behavior. Conflicts/unknowns are recorded, not inferred. The unchanged snapshot originals are the reference for detailed source extraction. All external sources below are documentary evidence; current access verified by search in this conversation (23 December 2026), not installed apps.
+**Source precedence** — Current owner decisions govern product scope. The documents in the register below record the origin of requirements and academic obligations. Older proposals and surveys explain candidate features only. Use §§1–2, §5 and §9 for active constraints, [modules.md](modules.md) for module coverage and [techstacks.md](techstacks.md) for the current comparison. Vendor documentation describes available capabilities. Verification on a chosen deployment remains outstanding.
 
 | Code | File / reference | Authority and locator |
 |---|---|---|
@@ -806,7 +808,7 @@ V2 is the operative documentation handoff; detailed historical extracts remain u
 |---|---|
 | §1 Project Idea & Vision; §2 Problem Statement; §7 Benefits | Condensed §1–2; original qualitative benefits/contributions remain source reference, not omitted from evidence. |
 | §3 Business Features; §4 AI Solutions | Classified in §§3–4, module map and baseline dispositions; original 25 survey candidates, OPP/NOT items and 8 model proposal retained §4/§8 crosswalk. |
-| §5 Scope | Restated §2; final scope/deployment open. |
+| §5 Scope | See §2. Eight production modules and managed cloud are confirmed. Detailed workflows and vendors remain open. |
 | §6 Deliverables | Retained V1 §6.1 original 28 candidate artifacts, §6.2 survey outputs, §6.3 practical test register, §6.4 college guide/rubric. Not product FRs or approved counts. |
 | §8 Architecture; §13 Workflows | Conceptual boundary in §1, decision contracts in §4, principal MUCs in §6; historical diagrams/technology preferences not final system design. |
 | §9 Native Odoo Capabilities | Full native scorecard/evidence retained in V1 §9, S; updated initial module-level documentation in companion with O source additions. |
@@ -818,9 +820,11 @@ V2 is the operative documentation handoff; detailed historical extracts remain u
 
 ## 11. Definition of Done and handoff
 
+These statuses cover the original documentation handoff. Production release still requires operational evidence for all eight modules and the shared controls.
+
 | Task ID | Task coverage | Locator | Documentation status | Evidence / limitation |
 | --- | --- | --- | --- | --- |
-| T01 | Overview and scope clear | PRD §1–2 | done | Problem, system boundary and documented scope/non-goals; selection remains open |
+| T01 | Overview and scope clear | PRD §1–2 | done | Eight modules required. Detailed workflow and technology selection remains open. |
 | T02 | Classify all original FR-01–39 | PRD §3,8.1 | done | All IDs preserved; parent/revised mappings and status |
 | T03 | Module-based functional requirements | PRD §3.1–3.8; Modules §1–8 | done | Primary/consumer mapping and native/AI/customized behavior |
 | T04 | NFRs documented without invented targets | PRD §5,8.2 | done | 23 extracted NFR-like items classified; quality target TBD |
@@ -836,6 +840,6 @@ V2 is the operative documentation handoff; detailed historical extracts remain u
 | T14 | All requirements have source/label | PRD §3/8/10 | done | Cited source, status and unknowns, no silent approvals |
 | T15 | No contradictions and unknowns visible | PRD §9/11; Modules open points | done | Semantic review and cross-document ID checks; remaining questions listed |
 | T16 | Keep exclusions (no detailed matrices/APIs/tech/KPIs/catalog) | PRD §2.2; Modules §0 | done | Scope guardrails and current milestones not implementation decisions |
-| T17 | Handoff and original preservation | PRD §10/11; CHANGELOG.md | done | Originals unchanged, next steps, version/status and review results |
+| T17 | Handoff and source traceability | PRD §§8–11 | done | Original source dispositions remain in §8. Later owner decisions govern current scope. |
 
 **Readiness** — The first release covers all eight modules in production. This handoff documents requirements. Workflow selection, environment verification and release acceptance remain open under §9.
