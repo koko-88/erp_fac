@@ -1,14 +1,14 @@
-# AI-Native ERP System — Module-by-Module Breakdown
+# AI-Native ERP System — Module-by-Module Breakdown V2
 
 | Item | Value |
 |---|---|
-| Document | `modules.md` — per-module entry point: **Native Odoo Capabilities / Features**, **AI Solutions**, **Customization Business Features** |
-| Companion | `prd.md` — extracted single source of truth (requirements, scope, architecture, open questions) |
-| Extraction date | 2026-12-22 |
-| Source corpus | `all_done/` only (P, MC, S, F, W — keys defined in `prd.md` Document control) |
-| Rule applied | **No assumptions and no additions.** Every item is traceable to a source. Where the corpus does not state something, the cell says **"Not stated in corpus"**. |
+| Document | `modules_v2.md` — module entry points and initial native base, AI solutions, customization business features |
+| Companion | [prd_v2.md](prd_v2.md) — canonical requirements, main use cases, acceptance, decisions and traceability |
+| Revision | 2.0 — 23 December 2026; baseline snapshot 0d26eaa60d8ea2a204657995d44df7203983c542 |
+| Sources | Original `all_done/` P, MC, S, F, W; original `modules.md` and `prd.md` (V1 evidence); PRD V2 §10 official Odoo references O1–O9 and fit-gap G/X |
+| Rule | Preserve the three independent buckets. Native documentation indicates available/configurable capability; not a custom project commitment. Proposed V2 behavior and use case links do not settle selection. |
 
-> **Status:** Everything is proposal baseline or draft-survey material. **Nothing is implemented, practically validated, or supervisor-approved.** Odoo facts are survey **documented evidence** (checked 2026-12-08), with **0 practical Odoo tests executed**. Odoo 20.0 is the survey's documentary baseline, not the team's selected environment.
+> **Status:** proposal and draft-survey sources, not implemented, practically validated or supervisor-approved. Original Odoo 20.0 documentary baseline is not the team's selected environment. Original native HR/Warehouse/Logistics documentation gaps are supplemented by official sources below. Exact configuration and project workflow depth remain open. Historical references to `prd.md` point to the unchanged V1 extraction; PRD V2 is the working handoff.
 
 ## How to read this file
 
@@ -21,21 +21,21 @@ The user's entry point is **each ERP module as an application**. Each module is 
 **Reading rules:**
 
 - Where the extracted corpus does not state an AI solution or a customization business feature for a module, this is **not a gap, not a missing requirement, and not a negative finding**. Those two buckets are additional layers; they may not be needed for a given module.
-- Where the extracted corpus does not document the **Native Odoo base** for a module (HR, Warehouse, Logistics), that is a **gap in the extracted source material to be filled** — not a statement that Odoo lacks native features for that module.
+- Native base documentation gaps for HR, Warehouse and Logistics are supplemented in §§6.1–8.1 with official Odoo documentation. This is initial evidence, not a commitment to every capability or a practical test.
 - Draft-survey coverage labels (PC / NEoC) and scope recommendations are not used in this file to define gaps. Survey material is kept in `prd.md` (§4, §9) with its own status labels.
 
 ## Module coverage summary
 
 | Module | Proposal scope (P §17) | Native Odoo base (from extracted corpus) | AI Solutions (additional; listed if stated) | Customization Business Features (additional; listed if stated) | Source depth |
 |---|---|---|---|---|---|
-| **Sales** | Quotations, customer orders, sales workflows, sales performance information | Partial: Sales app in both editions; generic JSON-2/`sale.order`/`action_confirm`; generic automation/approval/agents; Sales-specific native AI not stated in corpus | 4 models (demand, churn, customer value, recommendation), Sales/CRM Agent, alerts, Copilot | AI-derived items only; no additional non-AI features stated in corpus | Platform + proposal |
+| **Sales** | Quotations, customer orders, sales workflows, sales performance information | Yes (O1 supplement): Sales quotations/orders; Sales app in both editions; generic JSON-2/`sale.order`/`action_confirm`; generic automation/approval/agents; Sales-specific native AI not stated in corpus | 4 models (demand, churn, customer value, recommendation), Sales/CRM Agent, alerts, Copilot | AI-derived items only; no additional non-AI features stated in corpus | Platform + proposal |
 | **CRM** | Customer management, opportunities, activities, interaction history | Yes: predictive lead scoring (native ML), AI live chat agent, generic agents | 3 models (churn, customer value, recommendation), Sales/CRM Agent, alerts, SHAP | AI-derived items only (churn score/retention priority/action, write-back fields/views) | Native AI inventory |
 | **Inventory** | Products, stock levels, stock movements, inventory operations | Yes: reordering rules, MTO, MPS, "Suggest quantities" (heuristic), forecasted stock report | Stockout risk, demand forecasting, replenishment optimization, Inventory Agent, alerts | AI-derived items only (risk score, replenishment priority, purchase recommendation) | Platform + proposal |
 | **Procurement** | Suppliers, purchase orders, procurement workflows, supplier information | Yes: Purchase "Suggest quantities" (heuristic), Purchase Analysis (days to confirm/receive) | Supplier risk, GNN R&D, order allocation, Procurement Agent, anomaly alerts | AI-derived items only (risk score, ranking, supplier recommendation, PO prep, allocation) | Platform + proposal |
 | **Finance** | Invoices, payments, financial transactions, financial KPIs | Yes: AI financial insights, bill line prediction, duplicate detection, OCR digitization, audit trail, payment follow-up, Egypt localization | Payment/financial risk, transaction anomaly + Neuro-Symbolic R&D, Finance/Ops Agent, alerts | AI-derived items only (risk score, collection priority, anomaly rules, invoice agent, financial KPIs mention) | Platform + proposal |
-| **HR** | Employees, relevant HR operations | **Not in extracted corpus — native base to be filled** | Only HR policies in RAG corpus (additional) | Not stated (not a gap) | Native base missing from corpus |
-| **Warehouse** | Warehouse organization, stock movement, warehouse operations | **Not in extracted corpus — native base to be filled** | Inventory Agent "warehouse coordination"; GNN graph entity "Warehouses" (additional) | Not stated (not a gap) | Native base missing from corpus |
-| **Logistics** | Shipping, delivery, routes, logistics operations | **Not in extracted corpus — native base to be filled** | Logistics Agent (delivery scheduling, route optimization, shipment tracking); Logistics Planning optimization (additional) | AI-derived items only (agent/optimization workflows); no additional features stated | Native base missing from corpus |
+| **HR** | Employees, relevant HR operations | Employee records and schedules; attendance context if installed (O6/O6a) | Only HR policies in RAG corpus (additional) | Not stated (not a gap) | Official native supplement; project depth open |
+| **Warehouse** | Warehouse organization, stock movement, warehouse operations | Inventory/WMS warehouses, locations, receipts, transfers and deliveries (O3/O7) | Inventory Agent "warehouse coordination"; GNN graph entity "Warehouses" (additional) | Not stated (not a gap) | Official native supplement; project boundary open |
+| **Logistics** | Shipping, delivery, routes, logistics operations | Delivery orders, routes and dispatch planning subject to configuration (O7/O8) | Logistics Agent (delivery scheduling, route optimization, shipment tracking); Logistics Planning optimization (additional) | AI-derived items only (agent/optimization workflows); no additional features stated | Official native supplement; project depth open |
 
 ---
 
@@ -105,6 +105,8 @@ These are documented for Odoo generally; the survey did **not** break them down 
 
 ### 1.1 Native Odoo capabilities / features
 
+**Initial native workflow supplement (O1):** [Sales quotations and orders](https://www.odoo.com/documentation/20.0/applications/sales/sales/sales_quotations.html) — quote, accepted order confirmation, sales performance/status via permitted records; configured downstream invoicing/delivery. V2-SAL-01–03. Documentary reuse candidates only.
+
 | Capability | What the corpus documents | Status / limitation | Source |
 |---|---|---|---|
 | Sales app | Odoo Sales is available in **Community and Enterprise** | Edition grid; no Sales-specific feature inventory in survey | S §4.1.2 (EVD-ODOO-002) |
@@ -148,6 +150,32 @@ These are documented for Odoo generally; the survey did **not** break them down 
 - Which sales workflows are mandatory for the first end-to-end vertical slice (OQ-07); Copilot tools/permissions (OQ-10); agent scope (OQ-11); actions requiring approval (OQ-12).
 - Native Odoo Sales feature detail in the extracted corpus is limited to generic platform evidence (Sales app edition + `sale.order` API/business method); Sales-specific native features are not documented.
 
+### 1.5 V2 requirement map and principal use case
+
+**Main use case:** [MUC-SAL](prd_v2.md#muc-sal) — canonical flow and expected outcome in PRD §6.1. The following domain mappings point to canonical behaviors and AC in PRD §§3,7–8; they do not create a second requirements specification.
+
+| V2 ID | Relationship | Classification | Status | Source |
+| --- | --- | --- | --- | --- |
+| V2-SAL-01 | Primary domain | Native function | Proposal baseline; selection open | P §17; M §1.1; O1; G N01 |
+| V2-SAL-02 | Primary domain | Native function | Proposal baseline; selection open | P §17; M §1.1; O1; G N01 |
+| V2-SAL-03 | Primary domain | Native function | Proposal baseline; selection open | P §17; M §1.1; S AI-05; G N01 |
+| V2-SAL-04 | Primary domain | AI prediction | Proposal baseline; selection open | P §§5–6; M §§1.2,3.2; S UC-01; G A01 |
+| V2-CRM-01 | Shared with CRM | Native function | Proposal baseline; selection open | P §17; M §2.1; O2; G N02 |
+| V2-CRM-02 | Shared with CRM | Native function | Proposal baseline; selection open | P §17; M §2.1; O2; G N02 |
+| V2-CRM-03 | Shared with CRM | AI prediction | Proposal baseline; selection open | P §§5–6; M §§1.2,2.2; S UC-02; G A02 |
+| V2-CRM-04 | Shared with CRM | AI decision support | Proposal baseline; selection open | P §6; M §2.3; G A02 |
+| V2-CRM-05 | Shared with CRM | AI prediction | Proposal baseline; selection open | P §5; MC §4.1; M §§1.2,2.2; S UC-03; G A03 |
+| V2-CRM-06 | Shared with CRM | AI recommendation | Proposal baseline; selection open | P §5; M §§1.2,2.2; S UC-07; G A08 |
+| V2-INV-01 | Shared with Inventory | Native function | Proposal baseline; selection open | P §17; M §3.1; O3; G N03 |
+| V2-INV-03 | Shared with Inventory | AI prediction | Proposal baseline; selection open | P §§5–6; M §3.2; S UC-04; G A04 |
+| V2-INV-04 | Shared with Inventory | AI decision support | Proposal baseline; selection open | P §6; M §3.3; G A01,A04 |
+| V2-FIN-01 | Shared with Finance | Native function | Proposal baseline; selection open | P §17; M §5.1; O5; G N05 |
+| V2-LOG-01 | Shared with Logistics | Native function | Proposal baseline; selection open | P §17; M §8; O7,O8; G N08 |
+| V2-SAL-05 | Primary domain | AI agent | Proposal baseline; selection open | P §13; MC §4.10; M §§1–2; S UC-12; G A26 |
+
+**Related shared records (conditional on selection):** V2-SH-01, V2-SH-02, V2-SH-03, V2-SH-04, V2-SH-05, V2-SH-06, V2-SH-07, V2-SH-08, V2-SH-09, V2-DATA-01, V2-DATA-02, V2-DATA-03, V2-DATA-04, V2-DATA-05, V2-DATA-06, V2-DATA-07, V2-GOV-01, V2-GOV-02, V2-GOV-03, V2-GOV-04, V2-GOV-05, V2-GOV-06, V2-OPS-01, V2-OPS-02, V2-RD-03, V2-VAL-01, V2-VAL-02, V2-VAL-03, V2-QUAL-01. Shared governance, data and validation are not dedicated Sales features. Research/validation records are not live product requirements.
+
+
 ---
 
 ## 2. CRM
@@ -155,6 +183,8 @@ These are documented for Odoo generally; the survey did **not** break them down 
 **Proposal scope (P §17; MC §3.2):** *Customer management, opportunities, activities, interaction history.*
 
 ### 2.1 Native Odoo capabilities / features
+
+**Initial native workflow supplement (O2):** [CRM](https://www.odoo.com/documentation/20.0/applications/sales/crm.html) — customer/opportunity pipeline and activity/history; the documented native lead scoring concerns conversion, not churn. V2-CRM-01–02.
 
 | Capability | What the corpus documents | Status / limitation | Source |
 |---|---|---|---|
@@ -197,6 +227,23 @@ These are documented for Odoo generally; the survey did **not** break them down 
 - Copilot tools/permissions (OQ-10); agent scope (OQ-11); actions requiring approval (OQ-12).
 - Permission-awareness of agent Sources is an open item in the survey (AMB-11).
 
+### 2.5 V2 requirement map and principal use case
+
+**Main use case:** [MUC-CRM](prd_v2.md#muc-crm) — canonical flow and expected outcome in PRD §6.2. The following domain mappings point to canonical behaviors and AC in PRD §§3,7–8; they do not create a second requirements specification.
+
+| V2 ID | Relationship | Classification | Status | Source |
+| --- | --- | --- | --- | --- |
+| V2-CRM-01 | Primary domain | Native function | Proposal baseline; selection open | P §17; M §2.1; O2; G N02 |
+| V2-CRM-02 | Primary domain | Native function | Proposal baseline; selection open | P §17; M §2.1; O2; G N02 |
+| V2-CRM-03 | Primary domain | AI prediction | Proposal baseline; selection open | P §§5–6; M §§1.2,2.2; S UC-02; G A02 |
+| V2-CRM-04 | Primary domain | AI decision support | Proposal baseline; selection open | P §6; M §2.3; G A02 |
+| V2-CRM-05 | Primary domain | AI prediction | Proposal baseline; selection open | P §5; MC §4.1; M §§1.2,2.2; S UC-03; G A03 |
+| V2-CRM-06 | Primary domain | AI recommendation | Proposal baseline; selection open | P §5; M §§1.2,2.2; S UC-07; G A08 |
+| V2-SAL-05 | Shared with Sales | AI agent | Proposal baseline; selection open | P §13; MC §4.10; M §§1–2; S UC-12; G A26 |
+
+**Related shared records (conditional on selection):** V2-SH-01, V2-SH-02, V2-SH-03, V2-SH-04, V2-SH-05, V2-SH-06, V2-SH-07, V2-SH-08, V2-SH-09, V2-DATA-01, V2-DATA-02, V2-DATA-03, V2-DATA-04, V2-DATA-05, V2-DATA-06, V2-DATA-07, V2-GOV-01, V2-GOV-02, V2-GOV-03, V2-GOV-04, V2-GOV-05, V2-GOV-06, V2-OPS-01, V2-OPS-02, V2-RD-03, V2-VAL-01, V2-VAL-02, V2-VAL-03, V2-QUAL-01. Shared governance, data and validation are not dedicated CRM features. Research/validation records are not live product requirements.
+
+
 ---
 
 ## 3. Inventory
@@ -204,6 +251,8 @@ These are documented for Odoo generally; the survey did **not** break them down 
 **Proposal scope (P §17; MC §3.2):** *Products, stock levels, stock movements, inventory operations.*
 
 ### 3.1 Native Odoo capabilities / features
+
+**Initial native workflow supplement (O3):** [Inventory/WMS](https://www.odoo.com/documentation/20.0/applications/inventory_and_mrp/inventory.html) and native reordering — product stock, movements and replenishment review. V2-INV-01–02; projected stock is not stockout probability.
 
 | Capability | What the corpus documents | Status / limitation | Source |
 |---|---|---|---|
@@ -243,6 +292,32 @@ These are documented for Odoo generally; the survey did **not** break them down 
 - Model target/label definitions (OQ-02); data availability: stock levels, movements, sales demand, procurement, replenishment history (S §3.4 UC-04); OQ-08.
 - Which workflows are mandatory for the first vertical slice (OQ-07); agent scope (OQ-11); approval list (OQ-12).
 
+### 3.5 V2 requirement map and principal use case
+
+**Main use case:** [MUC-INV](prd_v2.md#muc-inv) — canonical flow and expected outcome in PRD §6.3. The following domain mappings point to canonical behaviors and AC in PRD §§3,7–8; they do not create a second requirements specification.
+
+| V2 ID | Relationship | Classification | Status | Source |
+| --- | --- | --- | --- | --- |
+| V2-SAL-02 | Shared with Sales | Native function | Proposal baseline; selection open | P §17; M §1.1; O1; G N01 |
+| V2-SAL-04 | Shared with Sales | AI prediction | Proposal baseline; selection open | P §§5–6; M §§1.2,3.2; S UC-01; G A01 |
+| V2-INV-01 | Primary domain | Native function | Proposal baseline; selection open | P §17; M §3.1; O3; G N03 |
+| V2-INV-02 | Primary domain | Native function | Proposal baseline; selection open | P §17; M §3.1; S AI-N16; G N03 |
+| V2-INV-03 | Primary domain | AI prediction | Proposal baseline; selection open | P §§5–6; M §3.2; S UC-04; G A04 |
+| V2-INV-04 | Primary domain | AI decision support | Proposal baseline; selection open | P §6; M §3.3; G A01,A04 |
+| V2-INV-05 | Primary domain | AI optimization | Proposal baseline; selection open | P §10; MC §4.7; M §3.2; S UC-23; G A20 |
+| V2-PUR-01 | Shared with Procurement | Native function | Proposal baseline; selection open | P §17; M §4.1; O4; G N04 |
+| V2-PUR-02 | Shared with Procurement | Native function | Proposal baseline; selection open | P §17; M §4.1; O4; G N04 |
+| V2-PUR-03 | Shared with Procurement | AI prediction | Proposal baseline; selection open | P §§5–6; M §4.2; S UC-05; G A05 |
+| V2-PUR-04 | Shared with Procurement | AI decision support | Proposal baseline; selection open | P §6; M §4.3; G A05 |
+| V2-PUR-05 | Shared with Procurement | AI optimization | Proposal baseline; selection open | P §10; M §4.2; S UC-23; G A21 |
+| V2-WHS-01 | Shared with Warehouse | Native function | Proposal baseline; selection open | P §17; M §7; O3,O7; G N07 |
+| V2-WHS-02 | Shared with Warehouse | Native function | Proposal baseline; selection open | P §17; M §7; O7; G N07 |
+| V2-LOG-01 | Shared with Logistics | Native function | Proposal baseline; selection open | P §17; M §8; O7,O8; G N08 |
+| V2-INV-06 | Primary domain | AI agent | Proposal baseline; selection open | P §13; MC §4.10; M §§3,7; S UC-11; G A27 |
+
+**Related shared records (conditional on selection):** V2-SH-01, V2-SH-02, V2-SH-03, V2-SH-04, V2-SH-05, V2-SH-06, V2-SH-07, V2-SH-08, V2-SH-09, V2-DATA-01, V2-DATA-02, V2-DATA-03, V2-DATA-04, V2-DATA-05, V2-DATA-06, V2-DATA-07, V2-GOV-01, V2-GOV-02, V2-GOV-03, V2-GOV-04, V2-GOV-05, V2-GOV-06, V2-OPS-01, V2-OPS-02, V2-RD-03, V2-VAL-01, V2-VAL-02, V2-VAL-03, V2-QUAL-01. Shared governance, data and validation are not dedicated Inventory features. Research/validation records are not live product requirements.
+
+
 ---
 
 ## 4. Procurement
@@ -250,6 +325,8 @@ These are documented for Odoo generally; the survey did **not** break them down 
 **Proposal scope (P §17; MC §3.2):** *Suppliers, purchase orders, procurement workflows, supplier information.*
 
 ### 4.1 Native Odoo capabilities / features
+
+**Initial native workflow supplement (O4):** [Purchase](https://www.odoo.com/documentation/20.0/applications/inventory_and_mrp/purchase.html) — supplier information, RFQs/POs, purchase workflow and reports. V2-PUR-01–02.
 
 | Capability | What the corpus documents | Status / limitation | Source |
 |---|---|---|---|
@@ -292,6 +369,32 @@ These are documented for Odoo generally; the survey did **not** break them down 
 - GNN feasibility depends on relational data volume/quality; **no novelty claim**; exploratory (S §8).
 - Agent scope/tools (OQ-10, OQ-11); approval list (OQ-12).
 
+### 4.5 V2 requirement map and principal use case
+
+**Main use case:** [MUC-PUR](prd_v2.md#muc-pur) — canonical flow and expected outcome in PRD §6.4. The following domain mappings point to canonical behaviors and AC in PRD §§3,7–8; they do not create a second requirements specification.
+
+| V2 ID | Relationship | Classification | Status | Source |
+| --- | --- | --- | --- | --- |
+| V2-INV-01 | Shared with Inventory | Native function | Proposal baseline; selection open | P §17; M §3.1; O3; G N03 |
+| V2-INV-02 | Shared with Inventory | Native function | Proposal baseline; selection open | P §17; M §3.1; S AI-N16; G N03 |
+| V2-INV-03 | Shared with Inventory | AI prediction | Proposal baseline; selection open | P §§5–6; M §3.2; S UC-04; G A04 |
+| V2-INV-04 | Shared with Inventory | AI decision support | Proposal baseline; selection open | P §6; M §3.3; G A01,A04 |
+| V2-INV-05 | Shared with Inventory | AI optimization | Proposal baseline; selection open | P §10; MC §4.7; M §3.2; S UC-23; G A20 |
+| V2-PUR-01 | Primary domain | Native function | Proposal baseline; selection open | P §17; M §4.1; O4; G N04 |
+| V2-PUR-02 | Primary domain | Native function | Proposal baseline; selection open | P §17; M §4.1; O4; G N04 |
+| V2-PUR-03 | Primary domain | AI prediction | Proposal baseline; selection open | P §§5–6; M §4.2; S UC-05; G A05 |
+| V2-PUR-04 | Primary domain | AI decision support | Proposal baseline; selection open | P §6; M §4.3; G A05 |
+| V2-PUR-05 | Primary domain | AI optimization | Proposal baseline; selection open | P §10; M §4.2; S UC-23; G A21 |
+| V2-FIN-01 | Shared with Finance | Native function | Proposal baseline; selection open | P §17; M §5.1; O5; G N05 |
+| V2-FIN-06 | Shared with Finance | AI detection | Proposal baseline; selection open | P §5; M §§4.2,5.2; S UC-18; G A07 |
+| V2-WHS-02 | Shared with Warehouse | Native function | Proposal baseline; selection open | P §17; M §7; O7; G N07 |
+| V2-PUR-06 | Primary domain | AI agent | Proposal baseline; selection open | P §13; MC §4.10; M §4; S UC-10; G A28 |
+| V2-RD-01 | Primary domain | Research objective | Research candidate; selection open | P §9.1; MC §4.5; S UC-17; G A18 |
+| V2-RD-02 | Primary domain | Research objective | Research candidate; selection open | P §9.2; MC §4.6; S UC-18; G A19 |
+
+**Related shared records (conditional on selection):** V2-SH-01, V2-SH-02, V2-SH-03, V2-SH-04, V2-SH-05, V2-SH-06, V2-SH-07, V2-SH-08, V2-SH-09, V2-DATA-01, V2-DATA-02, V2-DATA-03, V2-DATA-04, V2-DATA-05, V2-DATA-06, V2-DATA-07, V2-GOV-01, V2-GOV-02, V2-GOV-03, V2-GOV-04, V2-GOV-05, V2-GOV-06, V2-OPS-01, V2-OPS-02, V2-RD-03, V2-VAL-01, V2-VAL-02, V2-VAL-03, V2-QUAL-01. Shared governance, data and validation are not dedicated Procurement features. Research/validation records are not live product requirements.
+
+
 ---
 
 ## 5. Finance
@@ -301,6 +404,8 @@ These are documented for Odoo generally; the survey did **not** break them down 
 > **Edition note:** Odoo **Accounting (full) is Enterprise-only** per the editions grid; **Invoicing** is in both Community and Enterprise (S §4.1.2). The survey's evaluated configuration is Odoo 20.0 Enterprise, Custom plan.
 
 ### 5.1 Native Odoo capabilities / features
+
+**Initial native workflow supplement (O5):** [Accounting and Invoicing](https://www.odoo.com/documentation/20.0/applications/finance/accounting/getting_started/main_concept.html) — invoice/bill, payment and reporting workflow subject to edition/configuration. V2-FIN-01–03; KPI definitions open.
 
 | Capability | What the corpus documents | Status / limitation | Source |
 |---|---|---|---|
@@ -345,6 +450,27 @@ These are documented for Odoo generally; the survey did **not** break them down 
 - Edition constraint: Accounting (full) Enterprise-only; Invoicing in both editions (S §4.1.2).
 - Which finance actions require mandatory human approval (OQ-12); agent tools/permissions (OQ-10).
 
+### 5.5 V2 requirement map and principal use case
+
+**Main use case:** [MUC-FIN](prd_v2.md#muc-fin) — canonical flow and expected outcome in PRD §6.5. The following domain mappings point to canonical behaviors and AC in PRD §§3,7–8; they do not create a second requirements specification.
+
+| V2 ID | Relationship | Classification | Status | Source |
+| --- | --- | --- | --- | --- |
+| V2-SAL-02 | Shared with Sales | Native function | Proposal baseline; selection open | P §17; M §1.1; O1; G N01 |
+| V2-PUR-01 | Shared with Procurement | Native function | Proposal baseline; selection open | P §17; M §4.1; O4; G N04 |
+| V2-PUR-02 | Shared with Procurement | Native function | Proposal baseline; selection open | P §17; M §4.1; O4; G N04 |
+| V2-FIN-01 | Primary domain | Native function | Proposal baseline; selection open | P §17; M §5.1; O5; G N05 |
+| V2-FIN-02 | Primary domain | Native function | Proposal baseline; selection open | P §17; M §5.1; O5; G N05 |
+| V2-FIN-03 | Primary domain | Native function | Proposal baseline; selection open | P §17; M §5.3; O5; G N05 |
+| V2-FIN-04 | Primary domain | AI prediction | Proposal baseline; selection open | P §§5–6; MC §4.1; M §5.2; S UC-06; G A06 |
+| V2-FIN-05 | Primary domain | AI decision support | Proposal baseline; selection open | P §6; M §5.3; G A06 |
+| V2-FIN-06 | Primary domain | AI detection | Proposal baseline; selection open | P §5; M §§4.2,5.2; S UC-18; G A07 |
+| V2-FIN-07 | Primary domain | AI agent | Proposal baseline; selection open | P §13; MC §4.10; M §5; S UC-13; G A29 |
+| V2-RD-02 | Shared with Procurement | Research objective | Research candidate; selection open | P §9.2; MC §4.6; S UC-18; G A19 |
+
+**Related shared records (conditional on selection):** V2-SH-01, V2-SH-02, V2-SH-03, V2-SH-04, V2-SH-05, V2-SH-06, V2-SH-07, V2-SH-08, V2-SH-09, V2-DATA-01, V2-DATA-02, V2-DATA-03, V2-DATA-04, V2-DATA-05, V2-DATA-06, V2-DATA-07, V2-GOV-01, V2-GOV-02, V2-GOV-03, V2-GOV-04, V2-GOV-05, V2-GOV-06, V2-OPS-01, V2-OPS-02, V2-RD-03, V2-VAL-01, V2-VAL-02, V2-VAL-03, V2-QUAL-01. Shared governance, data and validation are not dedicated Finance features. Research/validation records are not live product requirements.
+
+
 ---
 
 ## 6. HR
@@ -353,7 +479,13 @@ These are documented for Odoo generally; the survey did **not** break them down 
 
 ### 6.1 Native Odoo capabilities / features
 
-**Native Odoo base — not in the extracted corpus.** The extracted corpus contains no HR-specific native Odoo capability (the Industrial Survey did not assess an HR app). This is missing source material for the base bucket to be filled — not a finding that Odoo lacks native HR features. Platform-wide capabilities (§0.1) apply generically to installed apps (JSON-2 access, MCP, automation rules, approvals, AI agents, RBAC, audit). (P §17)
+The original corpus lacked HR-specific native feature detail. The following initial native base is documented externally (O6/O6a); installed apps, permission settings and HR depth are unverified.
+
+| Native capability | Behavior / fit | Official source |
+|---|---|---|
+| Employees records | View, create and maintain authorized employee details and work information; aligns with P §17. Reuse candidate V2-HR-01. | [New employees](https://www.odoo.com/documentation/20.0/applications/hr/employees/new_employee.html) |
+| Working schedules | Configure working hours/calendar where relevant; contextual native feature, not an approved separate project requirement. | O6 |
+| Attendance | Record attendance if the app and configuration are selected; no attendance/payroll/recruitment commitment or HR-specific AI. | [Attendances](https://www.odoo.com/documentation/20.0/developer/reference/standard_modules/hr/hr_attendance.html) |
 
 ### 6.2 AI Solutions mapped to HR
 
@@ -372,9 +504,20 @@ These are documented for Odoo generally; the survey did **not** break them down 
 
 ### 6.4 Open points
 
-- Native Odoo HR feature base is not in the extracted corpus — missing source material to be filled (not a statement that Odoo has no HR features).
+- Initial HR native base documented externally above; target edition/configuration, practical validation and exact project workflow depth remain open (OQ-05/06/07).
 - RAG corpus: which HR policy documents, owners, access restrictions (OQ-13).
 - Whether HR is in the first end-to-end vertical slice (OQ-07).
+
+### 6.5 V2 requirement map and principal use case
+
+**Main use case:** [MUC-HR](prd_v2.md#muc-hr) — canonical flow and expected outcome in PRD §6.6. The following domain mappings point to canonical behaviors and AC in PRD §§3,7–8; they do not create a second requirements specification.
+
+| V2 ID | Relationship | Classification | Status | Source |
+| --- | --- | --- | --- | --- |
+| V2-HR-01 | Primary domain | Native function | Proposal baseline; selection open | P §17; M §6; O6; G N06 |
+
+**Related shared records (conditional on selection):** V2-SH-01, V2-SH-02, V2-SH-05, V2-SH-06, V2-SH-07, V2-SH-08, V2-DATA-01, V2-DATA-02, V2-DATA-03, V2-DATA-04, V2-DATA-05, V2-DATA-06, V2-DATA-07, V2-GOV-01, V2-GOV-02, V2-GOV-03, V2-GOV-04, V2-GOV-05, V2-GOV-06, V2-OPS-01, V2-OPS-02, V2-RD-03, V2-VAL-01, V2-VAL-02, V2-VAL-03, V2-QUAL-01. Shared governance, data and validation are not dedicated HR features. Research/validation records are not live product requirements.
+
 
 ---
 
@@ -384,7 +527,12 @@ These are documented for Odoo generally; the survey did **not** break them down 
 
 ### 7.1 Native Odoo capabilities / features
 
-**Native Odoo base — not in the extracted corpus.** The extracted corpus contains no Warehouse-specific native Odoo capability. This is missing source material for the base bucket to be filled — not a finding that Odoo lacks native Warehouse features. Platform-wide capabilities (§0.1) apply generically. Adjacent Inventory capabilities (forecasted stock report, replenishment — §3.1) are documented under **Inventory**, not Warehouse; the corpus does not state they belong to a Warehouse module. (P §17)
+The original corpus lacked warehouse-specific native feature detail. Odoo Inventory/WMS documents these capabilities; Warehouse remains a business domain, not necessarily a separate application or duplicate stock database. Target workflow boundaries are open.
+
+| Native capability | Behavior / fit | Official source |
+|---|---|---|
+| Warehouses and stock locations | Configure warehouses/locations and identify where stock is held; reuse candidate V2-WHS-01. | [Warehouses](https://www.odoo.com/documentation/20.0/applications/inventory_and_mrp/inventory/warehouses_storage/inventory_management/create_a_second_warehouse.html) |
+| Receipts, internal transfers, delivery-related movements | Selected native stock movement workflow records from/to location, quantity and state; reuse candidate V2-WHS-02. Do not prescribe number of steps. | [Inventory/WMS](https://www.odoo.com/documentation/20.0/applications/inventory_and_mrp/inventory.html); [receipt/delivery](https://www.odoo.com/documentation/20.0/applications/inventory_and_mrp/inventory/shipping_receiving/daily_operations/receipts_delivery_one_step.html) |
 
 ### 7.2 AI Solutions mapped to Warehouse
 
@@ -402,9 +550,31 @@ These are documented for Odoo generally; the survey did **not** break them down 
 
 ### 7.4 Open points
 
-- Native Odoo Warehouse feature base is not in the extracted corpus — missing source material to be filled (not a statement that Odoo has no Warehouse features).
-- Whether "warehouse" is covered by Odoo Inventory in the team's intended scope — **not stated in corpus; do not assume**.
+- Initial Warehouse native base documented externally above; target edition/configuration, practical validation and exact project workflow depth remain open (OQ-05/06/07).
+- Official Odoo documentation places warehouse capabilities in Inventory/WMS; whether the team represents these as a distinct module entry point or shared app is open.
 - Agent tool permissions for warehouse coordination (OQ-10, OQ-11); approval list (OQ-12).
+
+### 7.5 V2 requirement map and principal use case
+
+**Main use case:** [MUC-WHS](prd_v2.md#muc-whs) — canonical flow and expected outcome in PRD §6.7. The following domain mappings point to canonical behaviors and AC in PRD §§3,7–8; they do not create a second requirements specification.
+
+| V2 ID | Relationship | Classification | Status | Source |
+| --- | --- | --- | --- | --- |
+| V2-INV-01 | Shared with Inventory | Native function | Proposal baseline; selection open | P §17; M §3.1; O3; G N03 |
+| V2-INV-02 | Shared with Inventory | Native function | Proposal baseline; selection open | P §17; M §3.1; S AI-N16; G N03 |
+| V2-INV-03 | Shared with Inventory | AI prediction | Proposal baseline; selection open | P §§5–6; M §3.2; S UC-04; G A04 |
+| V2-PUR-02 | Shared with Procurement | Native function | Proposal baseline; selection open | P §17; M §4.1; O4; G N04 |
+| V2-PUR-03 | Shared with Procurement | AI prediction | Proposal baseline; selection open | P §§5–6; M §4.2; S UC-05; G A05 |
+| V2-WHS-01 | Primary domain | Native function | Proposal baseline; selection open | P §17; M §7; O3,O7; G N07 |
+| V2-WHS-02 | Primary domain | Native function | Proposal baseline; selection open | P §17; M §7; O7; G N07 |
+| V2-LOG-01 | Shared with Logistics | Native function | Proposal baseline; selection open | P §17; M §8; O7,O8; G N08 |
+| V2-LOG-02 | Shared with Logistics | AI optimization | Proposal baseline; selection open | P §10; MC §4.7; M §8.2; S UC-23; G A22 |
+| V2-INV-06 | Shared with Inventory | AI agent | Proposal baseline; selection open | P §13; MC §4.10; M §§3,7; S UC-11; G A27 |
+| V2-LOG-03 | Shared with Logistics | AI agent | Proposal baseline; selection open | P §13; MC §4.10; M §8; S UC-14; G A30 |
+| V2-RD-01 | Shared with Procurement | Research objective | Research candidate; selection open | P §9.1; MC §4.5; S UC-17; G A18 |
+
+**Related shared records (conditional on selection):** V2-SH-01, V2-SH-02, V2-SH-05, V2-SH-06, V2-SH-07, V2-SH-08, V2-DATA-01, V2-DATA-02, V2-DATA-03, V2-DATA-04, V2-DATA-05, V2-DATA-06, V2-DATA-07, V2-GOV-01, V2-GOV-02, V2-GOV-03, V2-GOV-04, V2-GOV-05, V2-GOV-06, V2-OPS-01, V2-OPS-02, V2-RD-03, V2-VAL-01, V2-VAL-02, V2-VAL-03, V2-QUAL-01. Shared governance, data and validation are not dedicated Warehouse features. Research/validation records are not live product requirements.
+
 
 ---
 
@@ -414,7 +584,12 @@ These are documented for Odoo generally; the survey did **not** break them down 
 
 ### 8.1 Native Odoo capabilities / features
 
-**Native Odoo base — not in the extracted corpus.** The extracted corpus contains no Logistics-specific native Odoo capability (no Odoo Logistics/Shipping app or criteria assessed). This is missing source material for the base bucket to be filled — not a finding that Odoo lacks native Logistics features. Platform-wide capabilities (§0.1) apply generically. (P §17)
+The original corpus lacked Logistics-specific native detail. Odoo documents shipping/dispatch functions in Inventory; the project domain may share the installed app. Selected delivery and route configuration remains open.
+
+| Native capability | Behavior / fit | Official source |
+|---|---|---|
+| Delivery orders, routes and shipment status | Manage outbound fulfillment through configured native delivery/stock records; reuse candidate V2-LOG-01. | [Receipt/delivery](https://www.odoo.com/documentation/20.0/applications/inventory_and_mrp/inventory/shipping_receiving/daily_operations/receipts_delivery_one_step.html) |
+| Dispatch planning | Native load/dispatch planning contextual option, dependent on Fleet, Mapbox and product weight/volume setup as applicable; not proof of chosen automated route optimization. | [Dispatch management](https://www.odoo.com/documentation/20.0/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/dispatch.html) |
 
 ### 8.2 AI Solutions mapped to Logistics
 
@@ -437,9 +612,25 @@ These are documented for Odoo generally; the survey did **not** break them down 
 
 ### 8.4 Open points
 
-- Native Odoo Logistics feature base is not in the extracted corpus — missing source material to be filled (not a statement that Odoo has no Logistics features).
+- Initial Logistics native base documented externally above; target edition/configuration, practical validation and exact project workflow depth remain open (OQ-05/06/07).
 - Data requirements stated for UC-14: shipment, delivery, route, and warehouse data; approved logistics actions (S §3.4).
 - Agent tools/permissions (OQ-10, OQ-11); approval list (OQ-12); whether Logistics is in the first vertical slice (OQ-07).
+
+### 8.5 V2 requirement map and principal use case
+
+**Main use case:** [MUC-LOG](prd_v2.md#muc-log) — canonical flow and expected outcome in PRD §6.8. The following domain mappings point to canonical behaviors and AC in PRD §§3,7–8; they do not create a second requirements specification.
+
+| V2 ID | Relationship | Classification | Status | Source |
+| --- | --- | --- | --- | --- |
+| V2-SAL-02 | Shared with Sales | Native function | Proposal baseline; selection open | P §17; M §1.1; O1; G N01 |
+| V2-INV-01 | Shared with Inventory | Native function | Proposal baseline; selection open | P §17; M §3.1; O3; G N03 |
+| V2-WHS-02 | Shared with Warehouse | Native function | Proposal baseline; selection open | P §17; M §7; O7; G N07 |
+| V2-LOG-01 | Primary domain | Native function | Proposal baseline; selection open | P §17; M §8; O7,O8; G N08 |
+| V2-LOG-02 | Primary domain | AI optimization | Proposal baseline; selection open | P §10; MC §4.7; M §8.2; S UC-23; G A22 |
+| V2-LOG-03 | Primary domain | AI agent | Proposal baseline; selection open | P §13; MC §4.10; M §8; S UC-14; G A30 |
+
+**Related shared records (conditional on selection):** V2-SH-01, V2-SH-02, V2-SH-05, V2-SH-06, V2-SH-07, V2-SH-08, V2-DATA-01, V2-DATA-02, V2-DATA-03, V2-DATA-04, V2-DATA-05, V2-DATA-06, V2-DATA-07, V2-GOV-01, V2-GOV-02, V2-GOV-03, V2-GOV-04, V2-GOV-05, V2-GOV-06, V2-OPS-01, V2-OPS-02, V2-RD-03, V2-VAL-01, V2-VAL-02, V2-VAL-03, V2-QUAL-01. Shared governance, data and validation are not dedicated Logistics features. Research/validation records are not live product requirements.
+
 
 ---
 
@@ -483,9 +674,9 @@ These are mentioned in the corpus (mainly survey evidence) but are **not** among
 | 10 | What documents form the RAG corpus and who owns them? | HR (HR policies), Procurement (supplier guidelines), cross-module | OQ-13 |
 | 11 | What are the evaluation datasets, baselines, and acceptance thresholds? | All AI modules | OQ-14 |
 | 12 | What is the supervisor-approved priority if full scope exceeds capacity? | All modules | OQ-15 |
-| 13 | What is the Native Odoo feature base for HR, Warehouse and Logistics? (not present in extracted corpus) | HR, Warehouse, Logistics | **Not in extracted corpus — to be filled** |
+| 13 | What exact native configuration and workflow depth will be selected for HR, Warehouse and Logistics? (initial base now documented externally) | HR, Warehouse, Logistics | OQ-05/06/07; O6–O8 |
 
 ---
 
-*End of `modules.md`. Companion: `prd.md`.*
+*End of `modules_v2.md`. Companion: [prd_v2.md](prd_v2.md). Original `modules.md` retained as evidence.*
 
