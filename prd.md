@@ -52,8 +52,8 @@ The first production release must support Sales, CRM, Inventory, Procurement, Fi
 
 | Domain | Native operational scope (P §17) | Candidate AI/decision scope (P §§5–13; M §1–8) | Boundary / unresolved |
 |---|---|---|---|
-| Sales | Quotations, customer orders, sales workflows and performance | Demand forecast; shared CRM churn/value/recommendation; Sales/CRM agent; alerts and explanations | Do not recreate Sales app; forecasting supports Inventory but is one capability. |
-| CRM | Customers, opportunities, activities and interaction history | Churn, value/sales, recommendations, retention priority and shared agent | Native lead conversion differs from churn; customer value vs revenue target open. |
+| Sales | Quotations, customer orders, sales workflows and performance | Demand forecast; shared CRM churn/value; Sales/CRM agent; alerts and explanations | Do not recreate Sales app; forecasting supports Inventory but is one capability. |
+| CRM | Customers, opportunities, activities and interaction history | Churn, value/sales, retention priority and shared agent | Native lead conversion differs from churn; customer value vs revenue target open. |
 | Inventory | Products, stock balances, movements, replenishment operations | Stockout, demand, replenishment optimization, inventory agent and alerts | Native projected stock/reorder is not probabilistic ML; share records with Warehouse. |
 | Procurement | Suppliers, PO and purchase workflow/data | Supplier risk/ranking, allocation, anomaly/risk alerts, agent; graph research | GNN research not mandatory live dependency; supplier risk target open. |
 | Finance | Invoices, payments, transactions and financial KPI scope | Payment/financial risk, anomaly, collection priority, finance agent; hybrid research | Accounting/AI edition caveat; risk vs delay and KPI definitions open. |
@@ -66,7 +66,7 @@ All eight domains are required. Models, optimizations and agents in the table ar
 
 ### 2.2 Included supporting capabilities / non-goals
 
-Proposal P §§5–15,20–27,33 includes eight predictive/ranking models, SHAP where appropriate, seven alert types, four optimization domains, one RAG system and 4–5 controlled agents, two focused R&D directions and optional fine-tuning; shared ingestion, raw, data quality, standardization, canonical, curated, warehouse, feature dataset, MLOps/LLMOps and evaluation. These counts/technologies are historical proposal baseline; the selections are **open** (OQ-02/07/11/15). P §33's 28 deliverables remain an original proposal checklist (V1 §6.1), not V2-approved commitments. See V1 §6 for survey/college deliverables, §8 for historical conceptual architecture and §16 for open decisions.
+Proposal P §§5–15,20–27,33 includes eight predictive/ranking models, SHAP where appropriate, seven alert types, four optimization domains, one RAG system and 4–5 controlled agents, two focused R&D directions and optional fine-tuning; shared ingestion, raw, data quality, standardization, canonical, curated, warehouse, feature dataset, MLOps/LLMOps and evaluation. These counts/technologies are historical proposal baseline; the owner excluded the product and customer ranking system from release one (Q27). Selection of the remaining model targets stays open (OQ-02/07/11/15). P §33's 28 deliverables remain an original proposal checklist (V1 §6.1), not V2-approved commitments. See V1 §6 for survey/college deliverables, §8 for historical conceptual architecture and §16 for open decisions.
 
 **Out of scope / defer per P §39 and assignment T:**
 
@@ -106,7 +106,6 @@ Each row has a stable ID. The owner decisions in §§1–2 and §5 apply across 
 | V2-CRM-03 | FR-05 | AI prediction | CRM → Sales | Return the estimated probability that an existing customer meets the agreed churn definition within its selected window. | Proposal baseline; selection open | P §§5–6; M §§1.2,2.2; S UC-02; G A02 / Customize | OQ-02, OQ-08, OQ-14 | AC-CRM-03 |
 | V2-CRM-04 | FR-05 | AI decision support | CRM → Sales | Present customer risk, retention priority and a recommended retention action derived from the churn result, subject to agreed rules. | Proposal baseline; selection open | P §6; M §2.3; G A02 / Customize | OQ-02, OQ-07, OQ-08, OQ-14 | AC-CRM-04 |
 | V2-CRM-05 | FR-06 | AI prediction | CRM → Sales | Return the estimated customer value or sales quantity/value for the approved target and future horizon; no implicit merger with revenue forecasting. | Proposal baseline; selection open | P §5; MC §4.1; M §§1.2,2.2; S UC-03; G A03 / TBD | OQ-02, OQ-03, OQ-08, OQ-14 | AC-CRM-05 |
-| V2-CRM-06 | FR-11 | AI recommendation | CRM → Sales | Return ranked product or customer recommendations for the agreed recommendation context and consumer. | Proposal baseline; selection open | P §5; M §§1.2,2.2; S UC-07; G A08 / Customize | OQ-02, OQ-08, OQ-14 | AC-CRM-06 |
 
 ### 3.3 Inventory
 
@@ -221,9 +220,8 @@ Each contract below is a candidate input/output definition, using P §§5–7, M
 | Supplier risk / V2-PUR-03 | Supplier/product/order, actual receipts, transactions/quality history; supplier at decision date | Risk score/category for agreed target (e.g. risk definition pending); procurement ranking | Define label/scale and unit; temporal split, vendor-performance rule/tabular baseline; classification metrics/calibration as applicable. Graph experiment V2-RD-01 separate (OQ-02/08/14). |
 | Payment/financial risk / V2-FIN-04 | Invoices, due/settlement dates, payment/transaction/party history; unit (invoice/customer/etc.) pending | Probability of defined risk; Finance collection review, not credit decision | Payment delay vs broader risk unresolved; define label/horizon, compare native overdue rule/simple baseline, classification metrics if target is classification; distinct timing regression only if approved (OQ-02/04/08/14). |
 | Transaction anomaly / V2-FIN-06 | Transaction and change history, relevant business context/rules; transaction at review/decision date | Anomaly score; Finance/Procurement review | Approved anomaly scope, reviewed outcomes/controlled simulations; compare rules-only/unsupervised baseline, appropriate detection/false-positive metrics; do not infer fraud. Hybrid R&D separate (OQ-02/08/14). |
-| Product/customer recommendation / V2-CRM-06 | Product/customer orders and interaction history; recommendation context and timestamp | Ranked eligible items/customers; Sales/CRM recommendation | Define target/entity/eligibility and decision; chronological/relevant split, popularity/rule baseline, ranking metrics/business relevance TBD (OQ-02/08/14). |
 
-All eight model contracts respect source provenance, access and current model/version where needed for reproducibility. Proposed common boundary: stale, missing, invalid or unsupported inputs/outputs are indicated as unavailable or qualified; do not synthesize a score, action or evidence to fill a missing ERP record. Return to authorized native/manual review. Exact freshness/out-of-distribution thresholds and escalation policies are unresolved. Do not assume synthetic/demo history is sufficient for real-world model performance. Quality evaluation must disclose data provenance, leakage control, actual labels and limitations.
+All selected model contracts respect source provenance, access and current model/version where needed for reproducibility. Proposed common boundary: stale, missing, invalid or unsupported inputs/outputs are indicated as unavailable or qualified; do not synthesize a score, action or evidence to fill a missing ERP record. Return to authorized native/manual review. Exact freshness/out-of-distribution thresholds and escalation policies are unresolved. Do not assume synthetic/demo history is sufficient for real-world model performance. Quality evaluation must disclose data provenance, leakage control, actual labels and limitations.
 
 ### 4.2 Alert types and decisions
 
@@ -254,7 +252,7 @@ V2-SH-04 is the shared alert behavior; the seven entries are **variants, not sev
 
 | Domain | Business objects and authoritative inputs | Related use |
 |---|---|---|
-| Sales/CRM | Customers, quotations/orders and lines, products, opportunity/activities/history, dates; Odoo records | Demand, churn, value, recommendations and Sales/CRM |
+| Sales/CRM | Customers, quotations/orders and lines, products, opportunity/activities/history, dates; Odoo records | Demand, churn, value and Sales/CRM |
 | Inventory/Warehouse | Products, balance, location/warehouse, planned/actual stock movements and replenishment | Stockout, replenishment, warehouse coordination |
 | Procurement | Supplier, products, PO/receipt, delivery and quality history where available, transactions | Supplier risk, allocation, graph research, procurement |
 | Finance | Invoices/bills, actual payments/due dates, transaction/change history and parties | Payment risk, anomaly, follow-up |
@@ -295,7 +293,7 @@ These are **proposed handoff scenarios**, derived from proposal scope, module ma
 - **Primary actor:** authorized user performing sales work (proposed Sales representative responsibility); customer acceptance is an external business event, inventory/finance users are downstream, not separate roles created here.
 - **Trigger:** customer request/quotation or review of a sales opportunity leading to a quotation.
 - **Native Odoo features:** Sales quotations, confirmation, orders and reporting (O1; M §1.1).
-- **AI solutions:** demand forecast (SAL-04); optional shared Sales/CRM agent and related CRM recommendations, not required for order confirmation.
+- **AI solutions:** demand forecast (SAL-04), optional shared Sales/CRM agent and retention advice (CRM-04). Order confirmation can proceed independently.
 - **Preconditions/data:** customer, product, terms, authorized access, configured Sales flow; if AI selected, approved history/target and valid model evidence (OQ-02/08).
 - **Sources:** P §§5–6,11,13,17,19; M §§1,2; S UC-01/12; G N01,A01,A26; O1.
 
@@ -319,9 +317,9 @@ These are **proposed handoff scenarios**, derived from proposal scope, module ma
 - **Primary actor:** authorized user responsible for customer relationships (proposed CRM/sales responsibility; may be same user as Sales).
 - **Trigger:** customer/opportunity review or a selected churn alert.
 - **Native Odoo features:** customer/opportunity records, pipeline, activities, native lead scoring where appropriate (O2; S AI-N10).
-- **AI solutions:** customer churn/retention priority; optional CLV/value and ranked recommendations; Sales/CRM agent; explanations and alerts.
+- **AI solutions:** customer churn/retention priority; optional CLV/value; Sales/CRM agent; explanations and alerts.
 - **Preconditions/data:** authorized customer/interactions/order history; defined churn label/window (OQ-02/08); CLV/sales distinction unresolved (OQ-03).
-- **Sources:** P §§5–8,13,17; MC §4; M §2; S UC-02/03/07/12; G N02,A02–03,A08,A26; O2.
+- **Sources:** P §§5–8,13,17; MC §4; M §2; S UC-02/03/12; G N02,A02–03,A26; O2.
 
 | Step | Actor/system behavior and observable state | Requirement | Fit |
 |---|---|---|---|
@@ -332,7 +330,7 @@ These are **proposed handoff scenarios**, derived from proposal scope, module ma
 | 5 | User confirms allowed activity/action or leaves it unchanged; activity and significant AI action outcomes are visible/auditable. | V2-CRM-02, V2-GOV-02 | Native/shared |
 
 - **Expected outcome:** customer review and permitted follow-up recorded (or explicitly not taken); churn score/recommendation traceable to evidence if selected.
-- **Alternative:** no usable customer history or no alert → native follow-up still available; model-derived action is not executed. Value/recommendation outputs V2-CRM-05/06 may supplement step 3 only after targets selected; not required by this scenario.
+- **Alternative:** When customer history or an alert is unavailable, native follow-up remains available. The system takes no model-derived action. An approved customer value estimate (V2-CRM-05) may supplement step 3.
 - **Handoffs:** Sales consumes shared customer insight rather than training duplicate models.
 
 <a id="muc-inv"></a>
@@ -493,7 +491,6 @@ These are **proposed handoff scenarios**, derived from proposal scope, module ma
 | AC-CRM-03 | V2-CRM-03 | planned | Given target definition/window and permitted customer history, return a customer-linked probability in [0,1]; missing sufficient history produces an unavailable result, not a false probability. | Not executed; scope, data and configuration contingent |
 | AC-CRM-04 | V2-CRM-04 | planned | Given fixture churn score and approved ranking/action rules, show customer risk and resulting priority/recommendation with evidence; changes in scores affect ranking according to rules; no action executes from score alone. | Not executed; scope, data and configuration contingent |
 | AC-CRM-05 | V2-CRM-05 | blocked | Blocked until target and unit are selected: use fixture for that target; verify returned entity, horizon and value in approved unit against output contract; unsupported target not silently substituted. | OQ-03/08: prediction target, history and labels not settled |
-| AC-CRM-06 | V2-CRM-06 | planned | With valid eligible entities and defined context, request ranked results; verify identifiers, order and eligibility against agreed policy; unavailable inputs do not return invented entities. | Not executed; scope, data and configuration contingent |
 | AC-INV-01 | V2-INV-01 | planned | Compare retrieved product quantity/location context and moves to fixture ERP records; restrict inaccessible data. | Not executed; scope, data and configuration contingent |
 | AC-INV-02 | V2-INV-02 | planned | Given scheduled inbound/outbound movements and applicable rule configuration, compare projected stock and rule-driven suggestion to native result; do not label it a probabilistic forecast. | Not executed; scope, data and configuration contingent |
 | AC-INV-03 | V2-INV-03 | planned | Given target/window and valid stock, movement and demand data, return a product/scope-linked probability in [0,1]; insufficient data makes score unavailable, not zero risk. | Not executed; scope, data and configuration contingent |
@@ -569,7 +566,7 @@ These are **proposed handoff scenarios**, derived from proposal scope, module ma
 | FR-08 | Supplier Risk Prediction: output supplier risk score / category (classification). | P §5 | Proposal baseline | AI prediction, AI decision support | split | V2-PUR-03, V2-PUR-04 | Source intent retained; separated into behavior records. |
 | FR-09 | Payment / Financial Risk Prediction: output payment-risk probability (classification). | P §5 | Proposal baseline; label definition open (OQ-04) | AI prediction, AI decision support | split | V2-FIN-04, V2-FIN-05 | Source intent retained; separated into behavior records. |
 | FR-10 | Transaction Anomaly Detection: output anomaly score (unsupervised / semi-supervised). | P §5 | Proposal baseline | AI detection | mapped | V2-FIN-06 | Source intent retained; normalized into canonical record. |
-| FR-11 | Product / Customer Recommendation: output ranked recommendations. | P §5 | Proposal baseline | AI recommendation | mapped | V2-CRM-06 | Source intent retained; normalized into canonical record. |
+| FR-11 | Product and customer ranking | P §5 | Historical proposal | AI recommendation | Excluded from release one by owner Q27 | Former V2-CRM-06 | No active criterion. Retention actions, supplier advice and replenishment remain separate. |
 | FR-12 | SHAP-based explainability for all eight models where technically appropriate: global feature importance, local explanations, feature contribution charts, business-facing narratives, evidence for alerts/recommendations. SHAP explains ML predictions only, not LLM reasoning. | P §7; MC §4.3 | Proposal baseline | AI explanation | mapped | V2-SH-03 | Source intent retained; normalized into canonical record. |
 | FR-13 | Smart Alerts combine ML predictions + business rules for the seven alert types in §4.5; alerts are actionable, traceable, tied to a responsible business workflow; pipeline: Detection → Severity Classification → Explanation Generation → Evidence Assembly → Recommended Action → Notification → Audit Trail. | P §8; MC §4.4 | Proposal baseline | AI alert | mapped | V2-SH-04 | Source intent retained; normalized into canonical record. |
 | FR-14 | GNN R&D for supplier risk over entities Suppliers, Products, Purchase Orders, Transactions, Warehouses; compare against non-graph baselines; conclusions evidence-based. | P §9.1 | Proposal baseline / R&D; no novelty claim | Research objective | non-product | V2-RD-01 | Research/strategy/validation activity retained, not system functionality. |
@@ -642,7 +639,6 @@ Linkings refer to explicit mentions in §6, including conditional alternatives. 
 | V2-CRM-03 | CRM, Sales | [MUC-CRM](#muc-crm) | AC-CRM-03 |
 | V2-CRM-04 | CRM, Sales | [MUC-CRM](#muc-crm) | AC-CRM-04 |
 | V2-CRM-05 | CRM, Sales | [MUC-CRM](#muc-crm) | AC-CRM-05 |
-| V2-CRM-06 | CRM, Sales | No direct MUC step; supporting/optional, see §4–5 or §9 | AC-CRM-06 |
 | V2-INV-01 | Inventory, Sales, Procurement, Warehouse, Logistics | [MUC-INV](#muc-inv), [MUC-WHS](#muc-whs) | AC-INV-01 |
 | V2-INV-02 | Inventory, Procurement, Warehouse | [MUC-INV](#muc-inv) | AC-INV-02 |
 | V2-INV-03 | Inventory, Sales, Procurement, Warehouse | [MUC-INV](#muc-inv) | AC-INV-03 |
@@ -713,7 +709,7 @@ These 25 S §3.4 use cases are historical survey candidates, not the eight main 
 | UC-04 | V2-INV-03, V2-INV-04 | Survey candidate; related, not approved |
 | UC-05 | V2-PUR-03, V2-PUR-04 | Survey candidate; related, not approved |
 | UC-06 | V2-FIN-04, V2-FIN-05 | Survey candidate; related, not approved |
-| UC-07 | V2-CRM-06 | Survey candidate; related, not approved |
+| UC-07 | Former V2-CRM-06 | Historical mapping only. Excluded from release one by owner Q27. |
 | UC-08 | V2-SH-09, V2-SH-03 | Survey candidate; related, not approved |
 | UC-09 | V2-SH-03 | Survey candidate; related, not approved |
 | UC-10 | V2-PUR-06 | Survey candidate; related, not approved |

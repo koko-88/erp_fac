@@ -30,8 +30,8 @@ The user's entry point is **each ERP module as an application**. Each module is 
 
 | Module | Proposal scope (P §17) | Native Odoo base (from extracted corpus) | AI Solutions (additional; listed if stated) | Customization Business Features (additional; listed if stated) | Source depth |
 |---|---|---|---|---|---|
-| **Sales** | Quotations, customer orders, sales workflows, sales performance information | Yes (O1 supplement): Sales quotations/orders; Sales app in both editions; generic JSON-2/`sale.order`/`action_confirm`; generic automation/approval/agents; Sales-specific native AI not stated in corpus | 4 models (demand, churn, customer value, recommendation), Sales/CRM Agent, alerts, Copilot | AI-derived items only; no additional non-AI features stated in corpus | Platform + proposal |
-| **CRM** | Customer management, opportunities, activities, interaction history | Yes: predictive lead scoring (native ML), AI live chat agent, generic agents | 3 models (churn, customer value, recommendation), Sales/CRM Agent, alerts, SHAP | AI-derived items only (churn score/retention priority/action, write-back fields/views) | Native AI inventory |
+| **Sales** | Quotations, customer orders, sales workflows, sales performance information | Yes (O1 supplement): Sales quotations/orders; Sales app in both editions; generic JSON-2/`sale.order`/`action_confirm`; generic automation/approval/agents; Sales-specific native AI not stated in corpus | 3 candidate models (demand, churn, customer value), Sales/CRM Agent, alerts, Copilot | AI-derived items only; no additional non-AI features stated in corpus | Platform + proposal |
+| **CRM** | Customer management, opportunities, activities, interaction history | Yes: predictive lead scoring (native ML), AI live chat agent, generic agents | 2 candidate models (churn, customer value), Sales/CRM Agent, alerts, SHAP | AI-derived items only (churn score/retention priority/action, write-back fields/views) | Native AI inventory |
 | **Inventory** | Products, stock levels, stock movements, inventory operations | Yes: reordering rules, MTO, MPS, "Suggest quantities" (heuristic), forecasted stock report | Stockout risk, demand forecasting, replenishment optimization, Inventory Agent, alerts | AI-derived items only (risk score, replenishment priority, purchase recommendation) | Platform + proposal |
 | **Procurement** | Suppliers, purchase orders, procurement workflows, supplier information | Yes: Purchase "Suggest quantities" (heuristic), Purchase Analysis (days to confirm/receive) | Supplier risk, GNN R&D, order allocation, Procurement Agent, anomaly alerts | AI-derived items only (risk score, ranking, supplier recommendation, PO prep, allocation) | Platform + proposal |
 | **Finance** | Invoices, payments, financial transactions, financial KPIs | Yes: AI financial insights, bill line prediction, duplicate detection, OCR digitization, audit trail, payment follow-up, Egypt localization | Payment/financial risk, transaction anomaly + Neuro-Symbolic R&D, Finance/Ops Agent, alerts | AI-derived items only (risk score, collection priority, anomaly rules, invoice agent, financial KPIs mention) | Platform + proposal |
@@ -81,7 +81,7 @@ These are documented for Odoo generally; the survey did **not** break them down 
 |---|---|---|---|
 | LLM ERP Copilot | Natural-language interface to ERP data/business state, summaries/trends, situation analysis, ML explanations, policies/procedures, recommendations, controlled workflows, prepare actions for approval | Proposal baseline (additional) | P §11; MC §4.8 |
 | Unified RAG | One system for policies, SOPs, manuals, procurement/supplier guidelines, HR policies, operational procedures, product/service docs; PostgreSQL + pgvector | Proposal baseline (additional); Odoo native agent Sources RAG exists; permission-awareness of Sources is an open item in the survey (AMB-11) | P §12; MC §4.9; S AI-N02 |
-| SHAP explainability | Per-prediction explanation framework for the 8 models; global/local/feature contributions/business narrative/evidence | Proposal baseline (additional) | P §7 |
+| SHAP explainability | Per-prediction explanation framework for selected models; global/local/feature contributions/business narrative/evidence | Proposal baseline (additional) | P §7 |
 | Smart Alerts | ML predictions + business rules; alert types mapped per module; pipeline Detection → Severity → Explanation → Evidence → Recommended Action → Notification → Audit Trail | Proposal baseline (additional); Odoo has rule/time automation and scheduled agents; no predictive alerting documented | P §8; S §5.1.4 AUT-01 |
 | Human approval & audit | All sensitive/high-impact actions require human confirmation; immutable audit trail for significant AI/agent actions | Proposal baseline; Odoo native limits noted in `prd.md` §9 | P §19; S AUT-04/05/SEC-07 |
 | Data foundation | Ingestion, Bronze, DQ, Standardization, Canonical Model, Curated, DW, versioned features | Proposal baseline (additional); Odoo has no native CDC/DW connector documented | P §20–§27; S SF-08/09 |
@@ -126,7 +126,6 @@ These are documented for Odoo generally; the survey did **not** break them down 
 | **Sales Demand Forecasting** (#1) | ML model (time series / regression) → future product demand | Proposal baseline; model definition/target open (OQ-02) | P §5 |
 | **Customer Value / Sales Prediction** (#3) | ML model (regression) → expected customer value or sales | Proposal baseline; may differ from Revenue Forecasting (OQ-03) | P §5; MC §4.1 |
 | **Customer Churn Prediction** (#2) | Classification → churn probability; derived: Customer Risk Score → Retention Priority → Recommended Action | Proposal baseline; shared with CRM | P §5–§6 |
-| **Product / Customer Recommendation** (#8) | Recommendation/ranking → ranked recommendations | Proposal baseline | P §5 |
 | **Sales / CRM Agent** | Customer opportunity management, churn intervention, sales analysis | Proposal baseline; 4–5 agents; which agents needed open (OQ-11) | P §13 |
 | **Smart Alerts** | High customer churn probability; operational performance degradation | Proposal baseline | P §8 |
 | **SHAP explanations** | Global/local/feature-contribution/business narrative for predictions; evidence for alerts/recommendations | Proposal baseline (additional) | P §7; S §8 |
@@ -167,7 +166,6 @@ These are documented for Odoo generally; the survey did **not** break them down 
 | V2-CRM-03 | Shared with CRM | AI prediction | Proposal baseline; selection open | P §§5–6; M §§1.2,2.2; S UC-02; G A02 |
 | V2-CRM-04 | Shared with CRM | AI decision support | Proposal baseline; selection open | P §6; M §2.3; G A02 |
 | V2-CRM-05 | Shared with CRM | AI prediction | Proposal baseline; selection open | P §5; MC §4.1; M §§1.2,2.2; S UC-03; G A03 |
-| V2-CRM-06 | Shared with CRM | AI recommendation | Proposal baseline; selection open | P §5; M §§1.2,2.2; S UC-07; G A08 |
 | V2-INV-01 | Shared with Inventory | Native function | Proposal baseline; selection open | P §17; M §3.1; O3; G N03 |
 | V2-INV-03 | Shared with Inventory | AI prediction | Proposal baseline; selection open | P §§5–6; M §3.2; S UC-04; G A04 |
 | V2-INV-04 | Shared with Inventory | AI decision support | Proposal baseline; selection open | P §6; M §3.3; G A01,A04 |
@@ -205,7 +203,6 @@ These are documented for Odoo generally; the survey did **not** break them down 
 |---|---|---|---|
 | **Customer Churn Prediction** (#2) | Classification → churn probability; derived: Customer Risk Score → Retention Priority → Recommended Action | Proposal baseline (additional) | P §5–§6 |
 | **Customer Value / Sales Prediction** (#3) | Regression → expected customer value or sales | Proposal baseline | P §5 |
-| **Product / Customer Recommendation** (#8) | Ranking → ranked recommendations | Proposal baseline | P §5 |
 | **Sales / CRM Agent** | Customer opportunity management, churn intervention, sales analysis | Proposal baseline | P §13 |
 | **Smart Alerts** | High customer churn probability | Proposal baseline | P §8 |
 | **SHAP explanations** | Explain churn/value predictions in business language; global/local/feature contributions | Proposal baseline (additional) | P §7; S §8 |
@@ -240,7 +237,6 @@ These are documented for Odoo generally; the survey did **not** break them down 
 | V2-CRM-03 | Primary domain | AI prediction | Proposal baseline; selection open | P §§5–6; M §§1.2,2.2; S UC-02; G A02 |
 | V2-CRM-04 | Primary domain | AI decision support | Proposal baseline; selection open | P §6; M §2.3; G A02 |
 | V2-CRM-05 | Primary domain | AI prediction | Proposal baseline; selection open | P §5; MC §4.1; M §§1.2,2.2; S UC-03; G A03 |
-| V2-CRM-06 | Primary domain | AI recommendation | Proposal baseline; selection open | P §5; M §§1.2,2.2; S UC-07; G A08 |
 | V2-SAL-05 | Shared with Sales | AI agent | Proposal baseline; selection open | P §13; MC §4.10; M §§1–2; S UC-12; G A26 |
 
 **Related shared records (conditional on selection):** V2-SH-01, V2-SH-02, V2-SH-03, V2-SH-04, V2-SH-05, V2-SH-06, V2-SH-07, V2-SH-08, V2-SH-09, V2-DATA-01, V2-DATA-02, V2-DATA-03, V2-DATA-04, V2-DATA-05, V2-DATA-06, V2-DATA-07, V2-GOV-01, V2-GOV-02, V2-GOV-03, V2-GOV-04, V2-GOV-05, V2-GOV-06, V2-OPS-01, V2-OPS-02, V2-RD-03, V2-VAL-01, V2-VAL-02, V2-VAL-03, V2-QUAL-01. Shared governance, data and validation are not dedicated CRM features. Research/validation records are not live product requirements.
