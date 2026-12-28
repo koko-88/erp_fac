@@ -2,29 +2,31 @@
 
 **Design review · 24 December 2026 · local baseline `f13e45b`**
 
+**Reading this review after V3.** The worked examples, V2 test numbers and source comparisons below record the original production review. The current [delivery scope](../prd.md#scope), [verification register](../prd.md#acceptance), [gates](../prd.md#gates) and [module catalogue](../modules.md#coverage) distinguish Project II from first production. Use the [migration register](../docs/v3/traceability.md) to translate IDs. Vendor observations below are dated evidence. Confirm the actual plan before provisioning.
+
 The main risk is losing the connection between a business decision, its authority and the state that actually changed. A purchase request can return success while it still awaits approval. Restoring a customer's database can leave the wrong document versions in place. Work through the [failure scenarios](#production-failure-scenarios) before accepting the [design options](#design-options-and-costs).
 
 This reference supports the owner discussion. The [PRD](../prd.md) and [module definitions](../modules.md) own requirements. The [stack](../tech_stack.md) names engineering choices. The [drawing](ai_erp_architecture.png) illustrates a proposed arrangement. Only owner decisions can settle conflicts or change product scope. No deployment, workload measurement or integration result is recorded here.
 
 ## How to read the evidence
 
-- **Confirmed** means an explicit project constraint. All eight domains operate at first release. Odoo owns transactions. Customers are isolated. Custom components can evolve independently. Core work continues during an AI outage. Use managed infrastructure for the central platform. Customers may run Odoo on-premise or through a compatible host. No personal spending.
+- **Confirmed** means an explicit project constraint. All eight domains operate at first production release. Odoo owns transactions. Customers are isolated. Custom components can evolve independently. Core work continues during an AI outage. Use managed infrastructure for the central platform. Customers may run Odoo on-premise or through a compatible host. No personal spending.
 - **Observed** means a passage, source implementation or vendor statement. A library version, diagram or published capability alone cannot prove behavior on a deployment.
 - **Proposed** covers the ERP applications, safeguards and alternatives below. A principle guides judgment. A pattern is one possible mechanism. An interview problem supplies a counterexample or a workload to compare.
 - **Open** means evidence or a business decision is missing. All failure scenarios are hypothetical. The evidence column describes what would resolve each claim during authorized verification.
 
 ### Trace through the local sources
 
-Graphify's [graph](../graphify-out/graph.json) was built at `de4c012`. It describes the baseline before the Q21–Q34 edits. Use the current documents for the updated scope and dependencies. The graph holds 108 nodes and 169 edges. Its manifest covers five Markdown files. The eight links from primary use cases to module nodes are extracted relationships. The links from the stack to the two product documents are references. Neither kind of edge proves coverage. The graph excludes the books and omits the drawing. The working image matches the tracked image formerly under `references/our_design` byte for byte by Git blob ID.
+Graphify's local graph (an untracked build artifact) was built at `de4c012`. It describes the baseline before the Q21–Q34 edits. Use the current documents for the updated scope and dependencies. The graph holds 108 nodes and 169 edges. Its manifest covers five Markdown files. The eight links from primary use cases to module nodes are extracted relationships. The links from the stack to the two product documents are references. Neither kind of edge proves coverage. The graph excludes the books and omits the drawing. The working image matches the tracked image formerly under `references/our_design` byte for byte by Git blob ID.
 
 | Question | Controlling evidence | Interpretation for the review |
 |---|---|---|
-| What must ship? | [PRD §§1–2](../prd.md#2-scope-and-boundaries), [module scope](../modules.md#module-coverage-summary) | Eight operational domains. Use PRD §6 as the starting point. Workflow depth remains open. The owner updated the earlier ten-user estimate to roughly 10–20 intermittent users. |
-| Which stack? | PRD §§2 and 9. Modules §0. [Stack](../tech_stack.md) §§1, 3 and 10. | Community 20 is the compatibility target. [ADR-001](../ADR.md#adr-001--independent-erp-and-ai-deployments) covers managed cloud and on-premise despite older managed-only wording in the product files. Cloud Run is selected for AI execution. Eligibility and cost still need proof. |
-| Which actions require approval? | PRD §§3.9, 4.3 and 7. Drawing, middleware step 4 and AI panel. | The drawing alternates between all writes and sensitive actions. Distinguish a permitted edit, an AI proposal, a human approval and a committed effect. A technical job also needs an explicit authority model. |
-| What is a tenant? | Modules line 25. Stack §7. Diagram, Organizations and Roles. | An independent customer is an isolation boundary. A company inside it may share specific records. A Kinde organization is an identity mapping. A database, a recovery boundary and a billing boundary can each have different scopes. |
-| What is known about acceptance? | [PRD §7](../prd.md#7-acceptance-criteria-and-verification), lines 485–550. [PRD §9](../prd.md#9-decisions-and-remaining-gates). | 66 rows. 56 planned and 10 blocked. All await execution. Blocked IDs are CRM-05, FIN-04, FIN-05, SH-05, GOV-06, RD-01 through RD-03, VAL-02 and VAL-03. Optional research does not automatically block a release. |
-| What constitutes operational proof? | PRD V2-VAL-03, AC-VAL-03. [Referenced survey §9](../all_done/Industrial_Survey.md), lines 2498–2506, used only to identify the existing protocol. | T-01 authentication, T-02 reading business records, T-03 pagination and filters, T-04 create and update, T-05 restricted user, T-06 controlled custom action. T-10 extraction, T-11 field access and T-12 transport are optional in that protocol. Pair T-11 with T-05. The six checks alone do not cover recovery, cost or all eight workflows. |
+| What must ship? | [PRD V3 §§1–2](../prd.md#scope), [module scope](../modules.md#coverage) | Sales and CRM with permitted invoice inputs in Project II. Eight operational domains for production. Use [PRD §8](../prd.md#workflows) for current workflows. Plan for 10–20 intermittent users. |
+| Which stack? | [PRD V3](../prd.md#scope), [Modules §0](../modules.md#coverage) and [Stack](../tech_stack.md) §§1, 3 and 10. | Community 20 is the compatibility target. [ADR-001](../ADR.md#adr-001--independent-erp-and-ai-deployments) covers both hosting types. Cloud Run is selected for AI execution. Eligibility and costs need proof. |
+| Which actions require approval? | [V3-GOV-04](../prd.md#v3-gov-04), ADR-002 and ADR-005. | A sensitive change requires explicit approval and a fresh check in Odoo. A proposal or an acknowledgement cannot prove that a transaction committed. Technical jobs also require a defined authority. |
+| What is a tenant? | ADR-006 and ADR-007. Stack §7. | An independent customer is an isolation boundary. A company inside it may share specific records. A Kinde organization is an identity mapping. A database, a recovery boundary and a billing boundary can each have different scopes. |
+| What was known about V2 acceptance? | [V2 checks](https://github.com/koko-88/erp_fac/blob/081d04e337377b4a97db66756cf5844d710e5e74/prd.md?plain=1#L485-L550) and [historical gates](https://github.com/koko-88/erp_fac/blob/081d04e337377b4a97db66756cf5844d710e5e74/prd.md?plain=1#L733-L760). | The 66 entries were design records. No execution status transfers into V3. |
+| What constitutes operational proof? | Original V2-VAL-03 and AC-VAL-03. The [V3 protocol](../prd.md#protocol) controls current tests. [Referenced survey §9](../all_done/Industrial_Survey.md), lines 2498–2506, used only to identify the existing protocol. | T-01 authentication, T-02 reading business records, T-03 pagination and filters, T-04 create and update, T-05 restricted user, T-06 controlled custom action. T-10 extraction, T-11 field access and T-12 transport are optional in that protocol. Pair T-11 with T-05. The six checks alone do not cover recovery, cost or all eight workflows. |
 
 ## Source catalogue
 
@@ -219,7 +221,7 @@ The [20.0 release file](https://github.com/odoo/odoo/blob/20.0/odoo/release.py#L
 
 ### Worked failure trace for a purchase
 
-[PRD §6.4](../prd.md#64-muc-pur--evaluate-suppliers-and-prepare-a-purchase-order) separates preparation and confirmation. Consider a permitted draft. The example below proposes behavior for discussion.
+[PRD V2 §6.4](https://github.com/koko-88/erp_fac/blob/081d04e337377b4a97db66756cf5844d710e5e74/prd.md?plain=1#L362-L385) separates preparation and confirmation. [Project II](../modules.md#pur) does not require an AI purchase write. Consider a permitted production draft. The example below proposes behavior for discussion.
 
 1. An operator requests confirmation of a particular revision. Record the authenticated actor, customer, company, operation, target, terms, request identifier and applicable approval reference. Derive authority from trusted server context. Never trust an actor field supplied by a client.
 2. Another operator edits the quantity. The first approval may no longer describe the order. Revalidate the material terms and business conditions inside the operation that changes state. A check in a preceding JSON-2 call leaves a race.
@@ -328,7 +330,7 @@ These scenarios extend the evidence questions for V2-SH-02, V2-DATA-01–07 and 
 
 ## Production failure scenarios
 
-Each row is a design challenge. The observable result is a proposed way to disprove a weak design. None of these events is asserted to have occurred here. The AC references point to [PRD §7](../prd.md#7-acceptance-criteria-and-verification). Additional examples expose missing decisions. The nine business and cross-domain cases and seventeen shared cases identify risks. A case involving a queue, an index, a carrier or a feed applies when that dependency exists. It does not require the project to introduce that dependency.
+Each row is a design challenge. The observable result is a proposed way to disprove a weak design. None of these events is asserted to have occurred here. The AC references point to [PRD V2 §7](https://github.com/koko-88/erp_fac/blob/081d04e337377b4a97db66756cf5844d710e5e74/prd.md?plain=1#L485-L550). Additional examples expose missing decisions. The nine business and cross-domain cases and seventeen shared cases identify risks. A case involving a queue, an index, a carrier or a feed applies when that dependency exists. It does not require the project to introduce that dependency.
 
 ### Business paths
 
@@ -370,7 +372,7 @@ Each row is a design challenge. The observable result is a proposed way to dispr
 
 ### Which workflows actually need a stored copy?
 
-Use [ADR-004](../ADR.md#adr-004--managed-data-synchronization) for the data decision. These examples follow [PRD §6](../prd.md#6-eight-principal-module-use-cases) and the [module catalogue](../modules.md#module-coverage-summary). The native dependencies are [listed above](#native-dependencies-hidden-by-the-drawing). Optional AI features remain subject to selection.
+Use [ADR-004](../ADR.md#adr-004--managed-data-synchronization) for the data decision. These examples follow [PRD V2 §6](https://github.com/koko-88/erp_fac/blob/081d04e337377b4a97db66756cf5844d710e5e74/prd.md?plain=1#L290-L479) and the [V2 module catalogue](https://github.com/koko-88/erp_fac/blob/081d04e337377b4a97db66756cf5844d710e5e74/modules.md). The native dependencies are [listed above](#native-dependencies-hidden-by-the-drawing). Optional AI features remain subject to selection.
 
 | Workflow | Data needed at decision time | Failure and observable evidence | Design implication |
 |---|---|---|---|
@@ -404,7 +406,7 @@ The owner requires individual requests to remain visible to the authorized revie
 
 ## Functional and quality coverage
 
-The following map groups the 66 acceptance rows in [PRD §7](../prd.md#7-acceptance-criteria-and-verification). It tracks discussion coverage. No row represents a passed runtime check.
+The following map groups the 66 acceptance rows in [PRD V2 §7](https://github.com/koko-88/erp_fac/blob/081d04e337377b4a97db66756cf5844d710e5e74/prd.md?plain=1#L485-L550). It tracks discussion coverage. No row represents a passed runtime check.
 
 | IDs and row counts | Design coverage so far | Remaining decision or proof |
 |---|---|---|

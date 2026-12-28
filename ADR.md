@@ -1,10 +1,14 @@
 # ERP architecture decisions
 
-Owner review · 24 December 2026 · repository baseline `f13e45b`
+Original review · 24 December 2026 · `f13e45b`
+
+Project II scope revision · 27 December 2026 · [previous version](https://github.com/koko-88/erp_fac/blob/081d04e337377b4a97db66756cf5844d710e5e74/ADR.md)
 
 This record captures the owner's decisions and their trade-offs. Acceptance of a direction does not establish deployment readiness. The [PRD](prd.md) and [module catalogue](modules.md) govern product coverage. The [stack](tech_stack.md) reflects the current constraints. The [architecture diagram](our_design/ai_erp_architecture.png) separates the customer’s ERP environment from the central AI platform. See the [engineering review](our_design/engineering_principles.md) for the evidence and open failure scenarios.
 
-**Decision status · architecture agreed, deployment unverified.** The same integration supports compatible managed cloud and on-premise installations. The customer chooses and operates Odoo directly or through its provider. The team operates the AI platform. This clarification supersedes the earlier hosting assumption, the blanket restriction on asynchronous Cloud Run execution and the proposed platform responsibility for ERP recovery.
+**Decision status · architecture agreed, deployment unverified.** One add-on contract targets compatible managed cloud and on-premise installations. The customer chooses and operates Odoo directly or through its provider. The team operates the AI platform. The integration direction, component boundaries and recovery ownership are unchanged.
+
+**Project II and first production release.** Project II demonstrates Sales and CRM on at least one compatible installation, with authorized Finance inputs. Production retains all eight domains and separate evidence from both hosting types. The diagram shows the design envelope. Its labels do not certify delivery. This revision qualifies Q1–Q6, Q21, Q33 and Q34 by milestone. [V3 traceability](docs/v3/traceability.md) preserves the prior scope and acceptance references.
 
 ```mermaid
 flowchart TB
@@ -28,41 +32,41 @@ Only approved retained data enters shared Neon under tenant policies. An AI resu
 
 ## What the owner has already settled
 
-The interview numbers below refer to the design discussion. The PRD uses a separate OQ register.
+The interview numbers below refer to the design discussion. The [migration register](docs/v3/traceability.md) maps the separate V2 open questions to V3.
 
 | Discussion | Carry forward | Still needs evidence or a business choice |
 |---|---|---|
-| Q1–Q6 · operating model and authority | All eight domains. Intermittent use by about 10–20 people within free allowances. The customer owns the ERP environment in both modes. The team owns the addon and AI platform. | Demonstrate the same integration in both environments, including isolation, RBAC and separation of duties. |
+| Q1–Q6 · operating model and authority | Eight domains at first production release. Project II follows [PRD §2](prd.md#scope). Plan for roughly 10–20 intermittent users with no personal charges. The customer owns the ERP environment. The team owns the add-on and AI platform. | Demonstrate isolation, permissions and separation of duties on each tested environment. See Q34 for the required evidence. |
 | Q7 · purchasing | The employee can request, AI can recommend, a manager can review both and Odoo checks authority before execution. The same shortage must not be covered twice. | Identify the same need across channels, including native replenishment. Count quantities already committed and handle partial fulfillment. |
-| Q8–Q12 · data and access | Keep operational authority in Odoo. Use approved history with its source time during an outage. See ADR-003 for corrections, retention and the approved exception to ML isolation. | A customer grant, an employee's access and a platform operator's access have separate scopes. No automatic grant follows from data possession. |
+| Q8–Q12 · data and access | Keep operational authority in Odoo. Use approved history with its source time during an outage. See ADR-003 for corrections, retention and the limits on considering a separately authorized source. | A customer grant, an employee's access and a platform operator's access have separate scopes. No automatic grant follows from data possession. |
 | Q13–Q20 · delivery | The addon sends approved data outward. The usual AI call returns its result on the same request. Recurring delivery is conditional. | [ADR-004](#adr-004--managed-data-synchronization) identifies which behaviors apply to each feature. |
 
 Review each unresolved issue against a workflow, a failure and an observable outcome. Check the existing stack before proposing a change. An unanswered implementation detail does not reopen an agreed product decision.
 
 ## Architecture review status
 
-Q21–Q34 record the owner's answers. The engineering conclusions below are proposals unless identified as accepted. See the [failure analysis](our_design/engineering_principles.md#production-failure-scenarios) for the original scenarios and the [updated technical review](our_design/engineering_principles.md#dependencies-after-q21q34) for service limits and evidence. Four [operational capabilities](#operational-capabilities-under-review) remain under review.
+Q21–Q34 record the owner's answers. The engineering conclusions below are proposals unless identified as accepted. See the [failure analysis](our_design/engineering_principles.md#production-failure-scenarios) for the original scenarios and the [updated technical review](our_design/engineering_principles.md#dependencies-after-q21q34) for service limits and evidence. The [operational capabilities](#operational-capabilities-under-review) have a Project II minimum. Production sizing and service choices remain open.
 
 | Area | Owner direction | Remaining work |
 |---|---|---|
-| 1. Functional scenarios | Q21 · All eight domains. Add or extend business modules as addons within the customer’s Odoo runtime. Q22 · Support subscriptions for platform features. | Confirm individual extensions as needed. No blanket commitment to payroll, carrier booking, external invoice submission or payment collection on behalf of ERP customers. |
+| 1. Functional scenarios | Q21 · All eight domains for production. Project II uses the [coverage matrix](modules.md#coverage). Add or extend business modules as addons within the customer’s Odoo runtime. Q22 · Support subscriptions for platform features. | Confirm individual extensions as needed. No blanket commitment to payroll, carrier booking, external invoice submission or payment collection on behalf of ERP customers. |
 | 2. Operational consistency | Q23 · Keep individual requests and route them to the authorized reviewer. Preserve distinct needs. Q24 · Human approval is required for sensitive actions. | Use native links where available. Prove overlapping approvals cannot buy the same demand twice. Configure protected transitions as each workflow is specified. |
 | 3. Security and identity | Q25 · Odoo owns employee sign-in and ERP permissions. Kinde owns platform service identity and access to subscribed features. Both are required. | Prove a distinct installation identity, authorized organization and feature on Free. Keep platform checks out of ordinary ERP operations. |
 | 4. Multi-tenancy | Q26 · One shared Neon database for approved platform data with explicit PostgreSQL row-level security (RLS). | Demonstrate isolation across requests, jobs, retrieval and recovery. |
-| 5. AI architecture | Q27 · ML, agents and RAG. Exclude product and customer ranking from release one. Widgets can follow. Q28–Q29 · Exchange only agreed DTOs through the addon. | Select concrete model targets on available evidence. No autonomous draft permission or unrestricted onward disclosure follows from the DTO. |
+| 5. AI architecture | Q27 · ML, agents and RAG. Exclude product and customer ranking from release one. Widgets can follow. Q28–Q29 · Exchange only agreed DTOs through the addon. | Use weekly gross billed units and 90-day account inactivity. Activate stockout work only through the gates in PRD §§4–5. No autonomous draft permission or unrestricted onward disclosure follows from the DTO. |
 | 6. Deployment | Q30 clarified · Cloud Run hosts FastAPI and AI execution, including heavy workloads. External triggers are optional. | Choose request or job execution per workload. No additional queue or host selected. |
 | 7. Reliability | Q31 clarified · The customer or its host recovers Odoo. We recover platform data using Neon and authorized rebuilds where possible. | Define retention and recovery objectives for irreplaceable state. No guarantee of zero loss or downtime. |
 | 8. Performance | Q32 · Preserve interactive ERP performance and retain background work under contention. Expect light graduation-project use. | Bound admission and concurrency. Compare ERP behavior with and without background work. No unmeasured performance guarantee. |
-| 9. Observability and audit | Q33 · Defer the administrator tamper-resistance discussion. | Keep existing audit, denial and failure evidence under V2-GOV-02. No extra audit service selected. |
-| 10. Architecture validation | Q34 · Demonstrate compatible managed cloud and on-premise Odoo against the same AI backend. | Neither path is verified. See [validation scope](#validation-in-both-environments). |
+| 9. Observability and audit | Q33 · Project II uses a protected event history. No administrator-proof claim. Preserve the separate production assurance requirement. | Verify request, denial, failure and actual effect through [V3-GOV-05](prd.md#v3-gov-05). No new audit service. See the [prior test](https://github.com/koko-88/erp_fac/blob/081d04e337377b4a97db66756cf5844d710e5e74/prd.md?plain=1#L537). |
+| 10. Architecture validation | Q34 · One compatible Odoo installation suffices for Project II. Production still requires the same integration on managed cloud and on-premise. | Neither path is verified here. Apply the [validation scope](#validation-in-both-environments) separately. |
 
-The [PRD](prd.md#9-decisions-and-remaining-gates) and [module questions](modules.md#10-module-level-open-questions-consolidated) retain detailed workflow and evaluation items. The decisions here supersede earlier interview alternatives. **Documentation discrepancy.** [PRD §§2 and 9](prd.md) and [modules §0](modules.md) still specify managed hosting. The owner explicitly requires compatibility with both environments. Use the integration boundary below for architecture review. The product files remain unchanged in this revision.
+[Open implementation gates](prd.md#gates) and [module readiness](modules.md#readiness) replace the earlier managed-hosting discrepancy. Project II evidence covers only the named build and environment. A customer need not run both hosting types.
 
 ## ADR-001 · Independent ERP and AI deployments
 
 **Accepted · hosting-agnostic integration.** The customer may use on-premise, cloud or managed Odoo. A compatible installation permits the custom Python addon, ORM access under the right user, persistent PostgreSQL and filestore, scheduled actions and outbound HTTPS. The customer or its provider handles runtime, sessions, workers, upgrades and ERP recovery. The platform team maintains the addon, contract and independent AI deployment. It needs neither inbound ERP access nor credentials for operational PostgreSQL.
 
-**Compatibility boundary.** A managed plan that blocks custom addons cannot use this integration. Verify the selected edition, version, installation rights, dependencies, scheduled work and network policy in each environment. Neither the drawing nor the hosting label proves compatibility.
+**Compatibility boundary.** A managed plan that blocks custom addons cannot use this integration. Verify the selected edition, version, installation rights, dependencies, scheduled work and network policy in each environment. Neither the drawing nor the hosting label proves compatibility. Standard [Odoo Online](https://www.odoo.com/documentation/20.0/administration/odoo_online.html) cannot load the required custom Python add-on. A cloud-hosted offering that meets this contract remains eligible.
 
 **Trade-offs**
 
@@ -92,13 +96,19 @@ The [PRD](prd.md#9-decisions-and-remaining-gates) and [module questions](modules
 
 **Response path · Q19.** Use the addon's existing HTTPS request and structured response for work that completes while the caller is connected. The ORM controls access and the DTO defines the message. Neither preserves a response after a disconnect. For longer work, ADR-008 separates the trigger, execution and result retrieval.
 
+**Project II · C08, agent context.** Start with a small authorized snapshot. A structured response may request one allowlisted context type. The add-on checks the current user, company, record, field and purpose again before initiating at most one additional outbound request, tied to the original operation. Never accept generated queries or a callback into the ERP. Denied, stale or still missing evidence stops the investigation for review. Recheck access before displaying the result. A denial must not reveal the existence of a hidden record.
+
 ## ADR-003 · Authorized historical data in Neon
 
 **Accepted conditionally per dataset.** When the customer supplies and authorizes a dataset for storage, store only that subset in tenant-isolated Neon storage. Refresh it only as required by the approved use. Odoo owns current operational state. Neon can hold approved sales and inventory history, derived features, embeddings and AI metadata. A customer without a historical feed can still use eligible request-based capabilities. Q26 selects a shared AI database with isolated customer data. ADR-007 defines the boundary.
 
 Use the last successfully synchronized data for eligible analysis during a source outage. Preserve its observation time and distinguish it from current state. A stale copy cannot substitute for execution checks inside Odoo. The owner does not require a customer-initiated recall feature for data already supplied in this project. That scope decision establishes neither indefinite retention nor permissions for another purpose. Corrections, source deletions, access changes and retention rules are separate concerns.
 
-**ML boundary · Q18.** Tenant isolation is the default. When a customer lacks enough data, the owner permits considering a compatible source only when the schema matches and explicit approval covers the proposed use. A suggestion must not disclose another customer's identity or data or trigger automatic sharing. Matching field names alone cannot establish equivalent units, labels or business meaning. Approval mechanics are deferred to implementation. Training on supplied customer records remains outside the current graduation-project plan.
+**Project II · C03 and C04.** Keep business payloads transient by default, including prompts, tool state, logs and checkpoints. The [data lifecycle](prd.md#lifecycle) separates permission to retain evaluation pairs, index documents, send context to an external model and retain audit events. For authorized evaluation, Odoo holds the local subject link and reports the mature result by opaque prediction ID. Require the same verified tenant, company, task and window. Check corrections and expiry. With no permission to store pairs, use historical replay for the demonstration and leave live performance unknown. No general replication feed is required.
+
+Apply document visibility, tenant, company, audience, active version and withdrawal checks before retrieval, provider transmission and display. On withdrawal exclude affected material immediately and remove chunks, embeddings and cached derivatives under the agreed policy. If current permission is uncertain, withhold the result. A retrieval grant never authorizes training.
+
+**ML boundary · Q18.** Tenant isolation is the default. When a customer lacks enough data, the owner permits considering a compatible source only when the schema matches and explicit approval covers the proposed use. A suggestion must not disclose another customer's identity or data or trigger automatic sharing. Matching field names alone cannot establish equivalent units, labels or business meaning. Approval mechanics are deferred to implementation. Training on supplied customer records remains outside the current graduation-project plan. Project II does not exercise the Q18 exception, pool customer histories or train on customer records.
 
 | Gain | Cost or constraint |
 |---|---|
@@ -124,14 +134,14 @@ With no authorized input, report the missing evidence. No default event frequenc
 
 **Scope correction.** No extra synchronization service or zone is justified by the eight principal workflows alone. Keep the request and response in ADR-002. Use ADR-003 when the customer authorizes a retained dataset. A DTO defines what arrives and how to interpret it. It cannot tell a consumer about a later cancellation unless the source supplies new information.
 
-[PRD §3.9](prd.md#39-shared-behaviors-data-security-and-quality) requires Odoo authority, controlled access and isolation. V2-DATA-01 through 07 describe candidate data capabilities for selected uses. [PRD §4](prd.md#4-ai-functional-contracts-business-rules-and-data-expectations) identifies possible history inputs. Neither section commits every feature to a continuous feed. Preserve source identity, time and units when a selected analysis needs them, even if the DTO uses different field names.
+[PRD §3](prd.md#core) requires Odoo authority, controlled access and isolation. [Data contracts](prd.md#contracts) define permitted history and availability times. A model outcome sent on demand by the add-on does not require recurring synchronization. If recurring exports are enabled, apply the checks below to that specific feed.
 
 ### Which behavior does the feature need?
 
 | Feature and observable outcome | Smallest path to evaluate | Trade-off |
 |---|---|---|
-| The manager reviews a recommendation against current demand, PRD §6.3 and §6.4. | Read authorized facts in Odoo. Return advice through ADR-002. Check remaining need, permission and approvals again when committing. | The AI can be unavailable. Authorized ERP work must continue. A recommendation on an open screen can age. |
-| An analyst uses five years of approved sales through a stated date, PRD §4.1 and V2-DATA-05. | Use a dated extract. Import once in bounded batches if storage is authorized. Keep the last complete version visible if a replacement fails. | Results cover that date. New sales require a new input only when the analysis needs them. |
+| The manager reviews a recommendation against remaining need in the [production purchasing example](https://github.com/koko-88/erp_fac/blob/081d04e337377b4a97db66756cf5844d710e5e74/prd.md?plain=1#L338-L385). | Read authorized facts in Odoo. Return advice through ADR-002. Check remaining need, permission and approvals again when committing. | The AI can be unavailable. Authorized ERP work must continue. A recommendation on an open screen can age. |
+| An analyst uses five years of approved sales through a stated date, a [V2 historical example](https://github.com/koko-88/erp_fac/blob/081d04e337377b4a97db66756cf5844d710e5e74/prd.md?plain=1#L211-L218) under ADR-003. | Use a dated extract. Import once in bounded batches if storage is authorized. Keep the last complete version visible if a replacement fails. | Results cover that date. New sales require a new input only when the analysis needs them. |
 | An analysis must include later corrections without a new user request. | If approved, start with replacement extracts when practical. Use incremental changes when the required freshness, history or free allowance rules out full replacement. | A snapshot can miss intervening changes. If every correction matters, the source must supply them. |
 | A stored recommendation must be flagged as stale before the next review, Q7. | Only this timing requirement calls for proactive notice in the purchase example. A scoped change notice may suffice without copying order lines. | Earlier warning depends on delivery. Odoo still checks the action if the notice never arrives. |
 
@@ -240,9 +250,11 @@ At confirmation, check the current actor, approval terms and remaining quantity 
 
 **Accepted boundary · Q22, Q25.** Keep the drawing's Billing / metering capability for subscriptions to platform features. Odoo authenticates the employee and enforces company, record, field and action rights. Kinde authenticates the calling service and provides the platform entitlement decision. A paid subscription grants no ERP rights. A manager role grants no subscription. FastAPI verifies the calling installation, tenant binding and feature access before AI processing. Keep employee roles in Odoo.
 
-**Free-tier proposal.** Use a distinct general Kinde M2M application per installation if the account supports the required count. Bind its verified client identity to one installation, tenant and billing customer in trusted platform configuration. Check issuer, audience, expiry and authorized client before accepting the DTO. Resolve current feature entitlement separately through Kinde. Reject mismatched claims and unknown bindings. Never share a machine credential across customers. Keep management credentials in the platform. This fallback requires configuration and rotation because native organization-scoped clients and M2M API scopes are outside the documented Free plan.
+**Free-tier proposal.** Use a distinct general Kinde M2M application per installation if the account supports the required count. Bind its verified client identity to one installation, tenant and billing customer in trusted platform configuration. Check issuer, audience, expiry and authorized client before accepting the DTO. Resolve current feature entitlement separately through Kinde. Reject mismatched claims and unknown bindings. Never share a machine credential across customers. Keep management credentials in the platform. Require rotation and verify [M2M token claims](https://docs.kinde.com/machine-to-machine-applications/about-m2m/token-structure-and-claims-for-m2m-applications/) and current plan limits before relying on organization scope or application counts. A general M2M token must never be treated as an organization grant by itself.
 
-For the graduation demonstration, prefer Kinde Billing with a non-production Stripe test account. Verify checkout, cancellation and a disabled feature using two customers. Treat duplicate or late notifications as a reason to check current entitlement. Do not grant access from a checkout redirect. If current authority cannot be established, refuse the gated feature and keep native ERP usable. Record one usage effect for a retried billable operation. No live charges or billing account changes are approved. This uses the existing billing area. The available Kinde permissions and test environment still require proof.
+When a non-billable test is available, prefer Kinde Billing with a non-production Stripe test account. Verify checkout, cancellation and a disabled feature using two customers. Treat duplicate or late notifications as a reason to check current entitlement. Do not grant access from a checkout redirect. If current authority cannot be established, refuse the gated feature and keep native ERP usable. Record one usage effect for a retried billable operation. No live charges or billing account changes are approved. This uses the existing billing area. The available Kinde permissions and test environment still require proof.
+
+**Project II · identity proof.** Feature access checks are required even if checkout is omitted. A service credential identifies a calling installation. It does not establish an employee's rights or prove current entitlement. Test a revoked entitlement and an invalid installation separately. With protected Cloud Run invocation, verify the [Google invocation credential](https://docs.cloud.google.com/run/docs/authenticating/service-to-service) independently of the application token. The provider documents a separate header for invocation when the application uses its own authorization. Do not assume that a Kinde token satisfies Google IAM. Test the actual request path from the host. If the account, secure ingress or cost conditions are unavailable, mark the live proof blocked. A stub is a contract test only.
 
 ## ADR-007 · Shared AI data and model boundary
 
@@ -253,6 +265,10 @@ For the graduation demonstration, prefer Kinde Billing with a non-production Str
 Scope lookups, uniqueness, vector retrieval, caches, job references, objects and logs to the same authority. RLS covers database rows only. Choose indexes such as tenant-prefixed keys from measured queries. Sharing pools resources and complicates selective recovery.
 
 ML, agents and RAG remain in scope. The excluded recommender was the independent Sales and CRM ranking model. Stock replenishment, supplier evaluation and retention advice remain distinct. AI may return structured suggestions. Only Odoo can turn an authorized intent into an ERP change. Q28 did not grant the agent an independent write path. Processing in Neon does not authorize every model provider to receive the same data.
+
+**Project II · C09, C15 and C16.** Data owns the [feature specification](prd.md#parity) with ML and Integration. Filter and normalize authorized invoices locally where practical. The model pipeline owns fitted transforms. Record one computation owner per feature and reject version or semantic mismatches. Verify the same fixture in both contexts before using a model in Odoo. No platform database account grants access to Odoo.
+
+The core agent investigates inactivity. Optional stock and purchase-status questions require only permitted reads. Stockout investigation additionally requires a usable prediction and reliable operational context. Purchasing advice remains a production option subject to ADR-005. A predicted shortage never authorizes a purchase.
 
 ## ADR-008 · Cloud Run execution and optional triggers
 
@@ -280,13 +296,28 @@ ML, agents and RAG remain in scope. The excluded recommender was the independent
 
 ### Validation in both environments
 
-Use the same addon contract and synthetic scenarios on managed cloud and on-premise Odoo. Record versions, plans, install rights, cron and outbound HTTPS in both. Demonstrate the [existing Odoo protocol](our_design/engineering_principles.md#trace-through-the-local-sources) and eight native workflows without exposing an ERP endpoint or database secret to the AI platform. Show a denied action, denied cross-tenant access, a retry after lost response and continued native work during an AI outage. Verify platform recovery separately from the customer’s ERP restore.
+**Project II.** On at least one compatible installation, execute [AC-HOST-01 through AC-HOST-09](prd.md#hosting) and the applicable [inherited checks](prd.md#protocol). Record edition, build, add-on, actual host and role fixtures, including restricted access, retry after a lost response and native work during an AI outage. Prove the two core workflows with permitted invoice evidence. Test tenant isolation with two distinct tenant fixtures, not just two companies of one tenant. Test platform recovery independently. Other hosting types remain unverified.
+
+**First production release.** Use the same add-on and evidence protocol on compatible managed cloud and on-premise Odoo. Verify all eight native workflows and their access boundaries on both. No public ERP endpoint or operational database credential goes to the AI platform. Retain the [earlier validation text](https://github.com/koko-88/erp_fac/blob/081d04e337377b4a97db66756cf5844d710e5e74/ADR.md?plain=1#L281-L285) for comparison.
 
 The [failure review](our_design/engineering_principles.md#dependencies-after-q21q34) identifies the additional evidence needed for isolation, contention and recovery. These are design criteria. No live host, charge, service activation or runtime result is recorded.
 
 ## Operational capabilities under review
 
-The owner deferred the detailed design of these four capabilities. The decisions in ADR-001 through ADR-009 still apply. No additional provider or service has been selected.
+The Project II minimum below uses existing components. Production policies and exact limits still need measurement. No additional service, provider or queue is selected.
+
+| Project II proof | Required result |
+|---|---|
+| [Service observability](prd.md#v3-nfr-02) | Trace a request through completion or timeout with a correlation ID, status, duration and safe error code. Separate this from model drift and outcome accuracy. |
+| [Resource isolation](prd.md#v3-nfr-03) | Bound tenant work, waits and connections. A burst from one test tenant must not starve the other. Record limits and observed behavior. RLS controls data visibility only. |
+| [Durable work](prd.md#v3-nfr-05) | Prefer bounded synchronous tasks. Refuse work that cannot finish or resume safely. If asynchronous acceptance is enabled, persist authorized state before acknowledgement, resume safely after interruption and recheck permission on outbound result retrieval. |
+| [Recovery](prd.md#v3-nfr-04) | Restore or rebuild a disposable tenant in isolation. Check another tenant remains unchanged and previous permissions are not restored over newer revocations. Identify any state that cannot be reconstructed. |
+
+**Project II · C14.** Keep Odoo business-record permissions unchanged. Store minimal significant AI events separately in the approved platform store under tenant scope. Permit the application writer to append events, without routine update or deletion. Restrict reading and retention cleanup to authorized roles. Keep an opaque event reference independent of business-record deletion. Do not store invoice bodies, prompts or direct personal identifiers for this purpose.
+
+Record intent before a sensitive AI-assisted change. If this fails, decline that change and leave unrelated Odoo work available. Log denial independently of a rolled-back business transaction. Confirm the actual ERP effect after commit. A missing confirmation remains unresolved until checked against Odoo using the operation reference. Never repeat a write blindly. Correct by a new event. This control protects review history against routine changes. It does not restore deleted records or demonstrate resistance to a privileged administrator. Production audit strength and retention still require separate proof.
+
+**Remaining production questions**
 
 | Capability | Status | Decision still open | Failure to address |
 |---|---|---|---|
@@ -299,7 +330,7 @@ The owner deferred the detailed design of these four capabilities. The decisions
 
 | Decision | Trade-off and outstanding boundary |
 |---|---|
-| Preserve all eight operational domains. Start workflow discussions from PRD §6. | Real end-to-end coverage takes precedence over extra AI techniques. Exact exception paths and acceptance depth are open. |
+| Preserve all eight operational domains for the first production release. Use [PRD §8](prd.md#workflows) and [Modules V3](modules.md#coverage) for Project II. | Verify complete core decisions before activating optional work. Production workflow depth and exceptions require their own evidence. |
 | Use free tiers with no personal charge exposure. Expect intermittent use by roughly 10–20 people. | Quotas and cold starts may interrupt availability. The estimate sets no concurrency target. Funding or a verified non-billable arrangement is required before activating billable dependencies. |
 | Recover one tenant’s platform data without rolling back another. | A selective restore must reconcile permissions, jobs, files and external effects within available history. |
 | Let customers configure role-based permissions, approval policies and separation of duties within mandatory safeguards. | Flexibility increases the number of policy combinations. Exact protected operations and mandatory independent approvals remain open. |
